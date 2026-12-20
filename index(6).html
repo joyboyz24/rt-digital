@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RT Digital</title>
+<style>
+body.r-pengurus #tbW td:last-child,body.r-pengurus #p_iuran>.box:nth-child(3),body.r-pengurus #p_iuran .noprint,body.r-pengurus #p_kas>.box:first-child,body.r-pengurus #tbK td:last-child,body.r-pengurus #p_kas thead th:last-child,body.r-pengurus #p_lap .noprint{display:none!important}
+body.r-keamanan #p_cctv button.d{display:none!important}
+@media print{body.r-pengurus *{display:none!important}}
+*{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;background:#f4f6f9;color:#1c2430}
+header{background:#0f766e;color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}header h1{margin:0;font-size:19px}
+nav{display:flex;gap:4px;background:#115e59;padding:0 10px;overflow-x:auto}
+nav button{background:none;border:0;color:#ccfbf1;padding:12px 14px;cursor:pointer;font:inherit;white-space:nowrap}
+nav button.on{background:#f4f6f9;color:#0f766e;font-weight:600;border-radius:8px 8px 0 0}
+main{max-width:1100px;margin:auto;padding:14px}.pg{display:none}.pg.on{display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px}
+.card,.box{background:#fff;border-radius:10px;padding:14px;box-shadow:0 1px 3px #0001}.card b{display:block;font-size:19px;margin-top:4px}
+.box{margin-bottom:14px}h2{font-size:16px;margin:0 0 10px}
+input,select,textarea{padding:8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit;width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+button.b{background:#0f766e;color:#fff;border:0;border-radius:6px;padding:8px 12px;cursor:pointer;font:inherit}
+.s{background:#64748b!important}.d{background:#dc2626!important}.w{background:#16a34a!important}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:middle}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}.tw{overflow-x:auto}small{color:#64748b}
+.in{color:#16a34a}.out{color:#dc2626}
+table.mx th,table.mx td{text-align:center;padding:6px 4px;min-width:44px}table.mx th:first-child,table.mx td:first-child{text-align:left;position:sticky;left:0;background:#fff;min-width:150px;z-index:1}
+table.mx input[type=checkbox]{width:20px;height:20px;cursor:pointer}
+.cur{background:#ecfdf5}.lock{position:fixed;inset:0;background:#0f766e;display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+.lock .box{max-width:360px;width:100%}
+@media print{header,nav,.noprint{display:none}.pg{display:none}.pg.on{display:block}}
+
+.spw{display:grid;grid-template-columns:minmax(300px,400px) 1fr;gap:14px}@media(max-width:900px){.spw{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}label{display:block;font-size:12px;color:#475569;margin:8px 0 3px}
+#spPaper{background:#fff;padding:34px 42px;box-shadow:0 1px 4px #0003;font-family:'Times New Roman',serif;font-size:15px;line-height:1.5;min-height:680px;color:#000}
+#spPaper .kop{text-align:center;border-bottom:3px double #000;padding-bottom:8px;margin-bottom:12px;line-height:1.3}#spPaper .kop b{font-size:17px}
+#spPaper h3{text-align:center;margin:8px 0 0;text-decoration:underline}#spPaper .no{text-align:center;margin:0 0 12px}
+#spPaper td{padding:1px 6px;vertical-align:top;border:0}#spPaper .ttd{display:flex;justify-content:space-between;margin-top:26px;text-align:center}
+.sigimg{max-height:60px;max-width:140px;border:1px dashed #cbd5e1;vertical-align:middle;margin-right:6px;background:#fff}
+@media print{#p_surat .spw{display:block}#p_surat .box{box-shadow:none;padding:0;margin:0}#spPaper{box-shadow:none;padding:0;min-height:0}main{padding:0}}
+#spPaper .ttd>div{width:46%}#spPaper .ttd{margin-top:20px}html,body{overscroll-behavior-y:contain}
+.lock{background:linear-gradient(135deg,#0f766e,#115e59 55%,#134e4a)!important}.lock .box{border-radius:20px;box-shadow:0 20px 50px #0005}
+.pm{position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.pmc{background:#fff;border-radius:26px;padding:26px 22px 20px;width:100%;max-width:340px;text-align:center;box-shadow:0 24px 60px #0005;animation:pmpop .22s ease}
+.pmc h3{margin:6px 0 2px;font-size:18px}.pmc small{color:#64748b}
+.pmi{font-size:28px;width:62px;height:62px;line-height:62px;margin:0 auto 8px;border-radius:50%;background:linear-gradient(135deg,#0f766e,#2dd4bf);box-shadow:0 6px 16px #0f766e55}
+.pmd{margin:16px 0 6px;height:18px}.pmd i{width:14px;height:14px;border-radius:50%;border:2px solid #14b8a6;display:inline-block;margin:0 5px;transition:.12s}.pmd i.f{background:#0f766e;border-color:#0f766e;transform:scale(1.1)}
+.pme{color:#dc2626;min-height:18px;font-size:13px}
+.pmk{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.pmk button{background:#f1f5f9;color:#0f172a;border:0;border-radius:18px;padding:15px 0;font-size:21px;font-weight:600;cursor:pointer;transition:.1s}.pmk button:active{background:#99f6e4;transform:scale(.95)}
+.pmb{display:flex;gap:8px}.pmb button{flex:1;margin:0;padding:12px;border-radius:14px}
+.shake{animation:pmshake .35s}
+@keyframes pmpop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes pmshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.sbl{z-index:30!important}.sbl input{margin-top:8px}#sbMsg{color:#dc2626;font-size:13px;min-height:18px;margin-top:6px}
+#sbst{font-size:12px;background:#ffffff22;border-radius:99px;padding:2px 10px;margin-right:6px}</style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#1d4ed8"></head><body>
+<div class="lock sbl" id="sbLock" style="display:none"><div class="box"><h2>Masuk akun RT Digital</h2><small>Gunakan email dan kata sandi yang dibuat untuk Ketua RT atau Wakil RT.</small>
+<input id="sbE" type="email" placeholder="Email pengurus" autocomplete="username"><input id="sbP" type="password" placeholder="Kata sandi" autocomplete="current-password" onkeydown="if(event.key==='Enter')sbLogin()">
+<div id="sbMsg"></div><div class="row"><button class="b" onclick="sbLogin()">Masuk</button><button class="b s" id="sbOff" style="display:none" onclick="sbOffline()">Lanjut mode offline</button></div></div></div>
+<div class="lock" id="lock"><div class="box"><h2 id="lkT">Masuk</h2><div id="lkB"></div></div></div>
+<div class="pm" id="pm"><div class="pmc"><div class="pmi">🔒</div><h3 id="pmT">Masukkan PIN</h3><small>Akses khusus pengurus RT</small><div class="pmd" id="pmDots"></div><div class="pme" id="pmErr"></div><div class="pmk"><button onclick="pmKey(1)">1</button><button onclick="pmKey(2)">2</button><button onclick="pmKey(3)">3</button><button onclick="pmKey(4)">4</button><button onclick="pmKey(5)">5</button><button onclick="pmKey(6)">6</button><button onclick="pmKey(7)">7</button><button onclick="pmKey(8)">8</button><button onclick="pmKey(9)">9</button><button onclick="pmClose(false)" style="font-size:14px">Batal</button><button onclick="pmKey(0)">0</button><button onclick="pmDel()">⌫</button></div><div class="pmb"><button class="b" onclick="pmOk()">Buka</button></div></div></div>
+<header><h1 onclick="logout()" style="cursor:pointer;user-select:none" title="Ketuk untuk keluar"><span id="appNm">RT Digital</span> <small style="color:#ccfbf1" id="hd"></small> <small style="color:#99f6e4;font-weight:normal">(ketuk untuk keluar)</small></h1><div><span id="sbst"></span><small style="color:#ccfbf1" id="who"></small></div></header>
+<nav id="nav"></nav>
+<main>
+
+<section class="pg on" id="p_dash">
+<div class="cards">
+<div class="card">Kepala keluarga<b id="dKK">0</b></div>
+<div class="card">Jumlah jiwa<b id="dJiwa">0</b></div>
+<div class="card">Iuran terkumpul (bln ini)<b id="dKol">Rp0</b></div>
+<div class="card">Belum bayar (bln ini)<b id="dTun">Rp0</b></div>
+<div class="card">Saldo kas<b id="dSaldo">Rp0</b></div>
+</div>
+<div class="box"><h2>Rekap warga</h2><div id="rekap"></div></div>
+</section>
+
+<section class="pg" id="p_warga">
+<div class="box"><h2><span id="fwT">Tambah</span> data warga (per Kepala Keluarga)</h2>
+<div class="grid">
+<input id="wNama" placeholder="Nama kepala keluarga *">
+<input id="wNik" placeholder="NIK (16 digit)" maxlength="16">
+<input id="wKk" placeholder="No. KK" maxlength="16">
+<input id="wAlamat" placeholder="Alamat / No. rumah *">
+<input id="wWa" placeholder="No. WhatsApp *">
+<select id="wStatus"><option>Pemilik</option><option>Kontrak/Sewa</option><option>Kos</option></select>
+<input id="wJiwa" type="number" min="1" value="1" placeholder="Jumlah anggota">
+<input id="wPek" placeholder="Pekerjaan"><input id="wTmp" placeholder="Tempat lahir"><input id="wLhr" type="date" title="Tanggal lahir"><select id="wJk"><option>Laki-laki</option><option>Perempuan</option></select><select id="wAgama"><option>Islam</option><option>Kristen</option><option>Katolik</option><option>Hindu</option><option>Buddha</option><option>Konghucu</option></select><select id="wKawin"><option>Kawin</option><option>Belum Kawin</option><option>Cerai Hidup</option><option>Cerai Mati</option></select>
+</div>
+<textarea id="wAng" rows="2" style="margin-top:8px" placeholder="Anggota keluarga (satu per baris: nama, hubungan, tgl lahir)"></textarea>
+<div class="row"><button class="b" onclick="saveW()">Simpan</button><button class="b s" onclick="resetW()">Batal</button>
+<button class="b s" onclick="$('impW').click()">Impor CSV</button><input type="file" id="impW" accept=".csv" hidden onchange="impW(this)">
+<button class="b s" onclick="expW()">Ekspor CSV</button></div>
+<small>CSV impor: nama,nik,kk,alamat,wa,status,jiwa,pekerjaan</small></div>
+<div class="box"><div class="row" style="margin:0 0 8px"><input id="cariW" placeholder="Cari nama / alamat..." oninput="renW()" style="max-width:260px"></div>
+<div class="tw"><table><thead><tr><th>Kepala keluarga</th><th>Alamat</th><th>Status</th><th>Jiwa</th><th>Aksi</th></tr></thead><tbody id="tbW"></tbody></table></div></div>
+</section>
+
+<section class="pg" id="p_iuran">
+<div class="box"><h2>Tabel iuran warga</h2>
+<div class="grid">
+<select id="fI" onchange="renT()"></select>
+<select id="fY" onchange="renT()"></select>
+</div>
+<div class="row"><small id="infoI"></small></div>
+<div class="row noprint"><button class="b s" onclick="expT()">Ekspor tabel CSV</button></div></div>
+<div class="box"><div class="tw"><table class="mx" id="mx"></table></div>
+<small>Centang kotak saat warga sudah bayar. Otomatis tercatat di Buku Kas beserta nama petugas yang mencentang. Kolom hijau muda = bulan ini.</small></div>
+<div class="box"><h2>Kelola jenis iuran</h2>
+<div class="grid"><input id="iNama" placeholder="Nama iuran (mis. Keamanan)"><input id="iNom" type="number" placeholder="Nominal per KK per bulan"></div>
+<div class="row"><button class="b" onclick="addI()">Tambah jenis iuran</button></div><div id="listI" style="margin-top:8px"></div></div>
+</section>
+
+<section class="pg" id="p_kas">
+<div class="box"><h2>Catat pengeluaran / pemasukan lain</h2>
+<div class="grid"><input id="kTgl" type="date"><select id="kJenis"><option value="out">Pengeluaran</option><option value="in">Pemasukan lain</option></select>
+<input id="kKet" placeholder="Keterangan (mis. Gaji satpam)"><input id="kNom" type="number" placeholder="Nominal"></div>
+<div class="row"><button class="b" onclick="addK()">Simpan</button></div></div>
+<div class="box"><h2>Buku kas</h2><div class="tw"><table><thead><tr><th>Tanggal</th><th>Keterangan</th><th>Petugas</th><th>Masuk</th><th>Keluar</th><th>Saldo</th><th></th></tr></thead><tbody id="tbK"></tbody></table></div></div>
+</section>
+
+<section class="pg" id="p_lap">
+<div class="box"><h2>Laporan bulan <span class="bln"></span></h2><div id="lap"></div>
+<div class="row noprint"><button class="b" onclick="window.print()">Cetak / simpan PDF</button><button class="b w" onclick="shareLap()">Bagikan ke grup WA</button></div></div>
+</section>
+
+<section class="pg" id="p_dok">
+<div class="box"><h2>Unggah dokumen untuk warga</h2>
+<div class="grid"><input id="dJudul" placeholder="Judul dokumen *"><select id="dKat"><option>Pengumuman</option><option>Notulen rapat</option><option>Formulir</option><option>Laporan keuangan</option><option>Surat edaran</option><option>Lainnya</option></select><input id="dUntuk" placeholder="Ditujukan untuk (mis. Semua warga)"><input id="dFile" type="file"></div>
+<div class="row"><button class="b" onclick="addDok()">Simpan dokumen</button></div>
+<small>Maksimal 10 MB per file. File disimpan di browser perangkat ini. Jangan unggah dokumen rahasia warga tanpa izin.</small></div>
+<div class="box"><h2>Daftar dokumen</h2><div class="row" style="margin:0 0 8px"><input id="cariD" placeholder="Cari judul / kategori..." oninput="renDok()" style="max-width:260px"></div>
+<div class="tw"><table><thead><tr><th>Dokumen</th><th>Kategori</th><th>Untuk</th><th>Tanggal</th><th>Aksi</th></tr></thead><tbody id="tbD"></tbody></table></div></div>
+</section>
+
+<section class="pg" id="p_surat">
+<div class="spw">
+<div class="noprint">
+<div class="box"><h2>1. Data surat</h2>
+<label>Ambil data dari warga</label><select id="spWarga" onchange="spFill()"></select>
+<label>Jenis surat</label><select id="spJenis"><option>Surat Pengantar KTP</option><option>Surat Pengantar Kartu Keluarga</option><option>Surat Keterangan Domisili</option><option>Surat Pengantar SKCK</option><option>Surat Keterangan Usaha</option><option>Surat Keterangan Tidak Mampu</option><option>Surat Pengantar Nikah</option><option>Surat Pengantar Pindah/Datang</option><option>Surat Keterangan Lainnya</option></select>
+<div class="two"><div><label>Nomor surat</label><input id="spNo"></div><div><label>Tanggal surat</label><input id="spTgl" type="date"></div></div>
+<div class="row"><button class="b s" onclick="spAuto()">Nomor otomatis</button></div>
+<label>Nama lengkap</label><input id="spNama">
+<div class="two"><div><label>Tempat lahir</label><input id="spTmp"></div><div><label>Tanggal lahir</label><input id="spLhr" type="date"></div></div>
+<div class="two"><div><label>Jenis kelamin</label><select id="spJk"><option>Laki-laki</option><option>Perempuan</option></select></div><div><label>Agama</label><select id="spAgama"><option>Islam</option><option>Kristen</option><option>Katolik</option><option>Hindu</option><option>Buddha</option><option>Konghucu</option></select></div></div>
+<div class="two"><div><label>Status perkawinan</label><select id="spKawin"><option>Belum Kawin</option><option>Kawin</option><option>Cerai Hidup</option><option>Cerai Mati</option></select></div><div><label>Kewarganegaraan</label><input id="spWn" value="Indonesia"></div></div>
+<label>NIK</label><input id="spNik" maxlength="16"><label>Pekerjaan</label><input id="spPek"><label>Alamat</label><input id="spAlm">
+<label>Keperluan / keterangan</label><textarea id="spPerlu" rows="2"></textarea>
+<label>Nama Ketua RT (tercetak di bawah tanda tangan)</label><input id="spKetua"></div>
+<div class="box"><h2>2. Tanda tangan & stempel</h2>
+<small>Unggah foto atau scan (disarankan PNG berlatar transparan). Gambar disimpan di perangkat ini.</small>
+<label>Tanda tangan Ketua RT</label><div><span id="spTtdPrev"></span><input id="spTtdFile" type="file" accept="image/*" onchange="spImg(this,'ttd')"></div>
+<label>Stempel RT</label><div><span id="spStPrev"></span><input id="spStFile" type="file" accept="image/*" onchange="spImg(this,'stempel')"><div class="row"><button class="b w" onclick="spMakeStamp()">Buat stempel otomatis dari data RT</button></div></div>
+<div class="row"><label style="margin:0"><input type="checkbox" id="spUseTtd" checked style="width:auto"> Pakai tanda tangan</label><label style="margin:0"><input type="checkbox" id="spUseSt" checked style="width:auto"> Pakai stempel</label></div></div>
+<div class="box"><h2>3. Aksi</h2>
+<div class="row"><button class="b" onclick="spPrint()">Cetak / Simpan PDF</button><button class="b w" onclick="spWA()">Kirim via WhatsApp</button><button class="b s" onclick="spSave()">Simpan ke arsip</button></div>
+<small>Tombol WhatsApp mengirim isi surat sebagai pesan. Untuk melampirkan surat bertanda tangan: klik Cetak, pilih Simpan sebagai PDF, lalu lampirkan PDF itu di chat WhatsApp.</small></div>
+</div>
+<div><div class="box" style="padding:10px"><div id="spPaper"></div></div>
+<div class="box noprint"><h2>Arsip surat</h2><div class="tw"><table><thead><tr><th>Nomor</th><th>Nama</th><th>Jenis</th><th>Tanggal</th><th>Petugas</th><th></th></tr></thead><tbody id="tbSR"></tbody></table></div></div></div>
+</div></section>
+
+<section class="pg" id="p_cctv">
+<div id="cctvLock" class="box">Menu ini terkunci. Buka lewat tab Keamanan CCTV dan masukkan PIN.</div>
+<div id="cctvWrap" style="display:none">
+<div id="cctvAlert"></div>
+<div class="box"><h2>Pengecekan CCTV</h2><div class="tw"><table><thead><tr><th>Kamera</th><th>Terakhir dicek</th><th>Kondisi</th><th>Catatan</th><th>Aksi</th></tr></thead><tbody id="tbC"></tbody></table></div>
+<small>Cek tiap kamera, pilih kondisinya, lalu klik Catat. Waktu dan nama petugas tercatat otomatis.</small></div>
+<div class="box"><h2>Tambah kamera</h2>
+<div class="grid"><input id="cNama" placeholder="Nama kamera (mis. Pos Depan) *"><input id="cLok" placeholder="Lokasi"><input id="cUrl" placeholder="Link pemantauan (https://...) opsional"></div>
+<div class="row"><button class="b" onclick="addCam()">Tambah kamera</button></div>
+<small>Jangan simpan username atau password CCTV di sini. Simpan link pemantauan saja.</small></div>
+<div class="box"><h2>Catat kejadian</h2>
+<div class="grid"><input id="iLok" placeholder="Lokasi kejadian"><input id="iUr" placeholder="Uraian (mis. motor tidak dikenal parkir lama)"></div>
+<div class="row"><button class="b d" onclick="addInsiden()">Catat kejadian</button></div></div>
+<div class="box"><h2>Riwayat pengecekan & kejadian</h2><div class="tw"><table><thead><tr><th>Waktu</th><th>Jenis / kamera</th><th>Kondisi</th><th>Catatan</th><th>Petugas</th></tr></thead><tbody id="tbL"></tbody></table></div>
+<div class="row noprint"><button class="b s" onclick="expCctv()">Ekspor riwayat CSV</button></div></div>
+</div>
+</section>
+
+<section class="pg" id="p_set">
+<div class="box"><h2>Pengaturan</h2>
+<div class="grid"><input id="sRT" placeholder="Nama tampilan RT"><input id="sRtn" placeholder="No. RT (011)"><input id="sRw" placeholder="No. RW (002)"><input id="sAlm" placeholder="Alamat RT"><input id="sKel" placeholder="Kelurahan"><input id="sKec" placeholder="Kecamatan"><input id="sKota" placeholder="Kota"><input id="sPos" placeholder="Kode pos"></div><small>Data ini dipakai pada kop surat pengantar.</small>
+<div class="row"><button class="b" onclick="saveS()">Simpan</button></div></div>
+<div class="box"><h2>Tampilan aplikasi</h2>
+<div class="grid"><input id="aNm" placeholder="Nama aplikasi"><input id="aImg" type="file" accept="image/*"></div>
+<small>Nama dan gambar baru tampil di judul, tab, dan ikon. Ikon di layar utama HP baru berubah setelah aplikasi dihapus lalu dipasang ulang.</small>
+<div class="row"><button class="b" onclick="saveBrand()">Simpan tampilan</button><button class="b s" onclick="resetBrand()">Kembali ke bawaan</button></div></div>
+<div class="box"><h2>Akses akun lain</h2>
+<div class="grid"><input id="rEm" type="email" placeholder="Email akun (sama persis dengan di Supabase)"><select id="rPr"><option value="pengurus">Pengurus</option><option value="keamanan">Keamanan</option></select></div>
+<div class="row"><button class="b" onclick="addRole()">Tambah akses</button></div><div id="listR" style="margin-top:8px"></div>
+<small>Pengurus: melihat Beranda, Data Warga (tambah dan lihat saja), tabel Iuran (boleh mencentang), Buku Kas (lihat saja), dan Laporan (tanpa cetak). Keamanan: hanya Keamanan CCTV (tambah dan catat, tanpa hapus). Akun yang tidak terdaftar di sini memiliki akses penuh seperti Ketua/Wakil RT.</small></div>
+<div class="box"><h2>Akun pengurus</h2>
+<div class="grid"><input id="pLama" type="password" inputmode="numeric" placeholder="PIN saat ini"><input id="pBaru" type="password" inputmode="numeric" placeholder="PIN baru (4-8 angka)"></div>
+<div class="row"><button class="b" onclick="chPin()">Ganti PIN saya</button><button class="b s" onclick="sbOut()">Keluar akun online</button></div></div>
+<div class="box" style="border:1px solid #fca5a5"><h2 style="color:#dc2626">Hapus data</h2>
+<small>Setiap penghapusan meminta PIN Anda. Unduh data (JSON) dulu sebagai cadangan. Penghapusan tidak bisa dibatalkan.</small>
+<div class="row"><input id="hbBulan" type="month" style="max-width:180px"><button class="b d" onclick="hapusBulan()">Hapus catatan bulan ini saja</button></div>
+<div class="row"><button class="b d" onclick="hapusWarga()">Hapus semua data warga</button>
+<button class="b d" onclick="hapusKeu()">Hapus semua catatan iuran & kas</button>
+<button class="b d" onclick="resetAll()">Reset total aplikasi</button></div></div>
+<div class="box"><h2>Cadangan data & berbagi antar perangkat</h2>
+<div class="row"><button class="b s" onclick="backup()">Unduh data (JSON)</button><button class="b s" onclick="$('rest').click()">Muat data dari file</button><input type="file" id="rest" accept=".json" hidden onchange="restore(this)"></div>
+<small>Untuk memakai data yang sama di HP Ketua RT dan Wakil RT: unduh data, kirim ke pengurus lain, lalu "Muat data dari file" di perangkat mereka.</small></div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SB_URL="https://fypqvbeltgzojswpbpyh.supabase.co",SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ5cHF2YmVsdGd6b2pzd3BicHloIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3NDM2NDksImV4cCI6MjExMzMxOTY0OX0.egpWh4laEJAptFmADrjJ2AZBGaFs7JfnIuw4PAI35RY";
+const $=id=>document.getElementById(id);
+const DEF="Selamat siang Bapak/Ibu {nama}.\nPengingat iuran {iuran} bulan {bulan} sebesar {nominal}.\nPembayaran: {bayar}\n{link}\nTerima kasih, Pengurus {rt} \ud83d\ude4f";
+const L=(k,d)=>JSON.parse(localStorage.getItem('rt_'+k)||JSON.stringify(d));
+let S=L('set',{rt:'RT 011 RW 002, Kel. Rawa Buaya',bayar:'',link:'',tpl:DEF}),W=L('warga',[]),I=L('iuran',[{id:'i1',nama:'Kebersihan',nom:25000},{id:'i2',nama:'Keamanan',nom:50000}]),T=L('bayar',{}),K=L('kas',[]),U=L('users',null),C=L('cctv',[]),CL=L('cctvlog',[]),DM=L('docs',[]),SR=L('surat',[]),SG=L('sign',{});
+const save=()=>{[['set',S],['warga',W],['iuran',I],['bayar',T],['kas',K],['users',U],['cctv',C],['cctvlog',CL],['docs',DM],['surat',SR],['sign',SG]].forEach(([k,v])=>localStorage.setItem('rt_'+k,JSON.stringify(v)));if(typeof sbPush==='function')sbPush()};
+const rp=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
+const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const now=new Date(),CY=now.getFullYear(),CM=now.getMonth()+1;
+const BLN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const bulan=now.toLocaleString('id-ID',{month:'long',year:'numeric'});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const today=()=>new Date().toISOString().slice(0,10);
+function hash(s){let h1=0xdeadbeef,h2=0x41c6ce57;s='rt-salt-'+s;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}
+h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return(4294967296*(2097151&h2)+(h1>>>0)).toString(36)}
+function fixWa(n){n=String(n).replace(/\D/g,'');if(n.startsWith('0'))n='62'+n.slice(1);if(n.startsWith('8'))n='62'+n;return n}
+let ME=(()=>{try{const s=JSON.parse(localStorage.getItem('rt_session')||'null');if(s&&Date.now()-s.t<864e5)return s.k}catch(e){}return null})();
+const BASEH='28nf761fbe4';
+function setSess(k){localStorage.setItem('rt_session',JSON.stringify({k,t:Date.now()}))}
+function lockUI(){const lk=$('lock');
+if(ROLE){lk.style.display='none';$('who').textContent=RN[ROLE]+' ('+(sbEmail||'')+')';return}
+if(!U){$('lkT').textContent='Pengaturan awal: buat akun pengurus';
+$('lkB').innerHTML=`<small>Buat PIN untuk Ketua RT dan Wakil RT (4-8 angka).</small><input id="n1" placeholder="Nama Ketua RT" style="margin-top:8px"><input id="p1" type="password" inputmode="numeric" placeholder="PIN Ketua RT" style="margin-top:6px"><input id="n2" placeholder="Nama Wakil RT" style="margin-top:6px"><input id="p2" type="password" inputmode="numeric" placeholder="PIN Wakil RT" style="margin-top:6px"><div class="row"><button class="b" onclick="setup()">Simpan & masuk</button></div>`;lk.style.display='flex';return}
+if(ME&&U[ME]){lk.style.display='none';$('who').textContent=U[ME].nama+' ('+U[ME].peran+')';return}
+$('lkT').textContent='Masuk pengurus';
+$('lkB').innerHTML=`<select id="lu">${Object.keys(U).map(k=>`<option value="${k}">${esc(U[k].peran)} \u2014 ${esc(U[k].nama)}</option>`).join('')}</select><input id="lp" type="password" inputmode="numeric" placeholder="PIN" style="margin-top:8px" onkeydown="if(event.key==='Enter')login()"><div class="row"><button class="b" onclick="login()">Masuk</button><button class="b s" onclick="lupaPin()">Lupa PIN?</button></div>`;lk.style.display='flex'}
+function setup(){const n1=$('n1').value.trim(),n2=$('n2').value.trim(),p1=$('p1').value,p2=$('p2').value;
+if(!n1||!n2||!/^\d{4,8}$/.test(p1)||!/^\d{4,8}$/.test(p2))return alert('Isi nama dan PIN 4-8 angka untuk keduanya');
+if(hash(p1)===BASEH||hash(p2)===BASEH)return alert('PIN tidak boleh sama dengan PIN dasar');
+U={ketua:{peran:'Ketua RT',nama:n1,pin:hash(p1)},wakil:{peran:'Wakil RT',nama:n2,pin:hash(p2)}};save();ME='ketua';setSess(ME);lockUI();render()}
+function lupaPin(){const k=$('lu').value;if(!confirm('Reset PIN '+U[k].peran+' ke PIN dasar? Setelah reset, masuk memakai PIN dasar yang hanya diketahui pengurus RT, lalu segera ganti PIN di Pengaturan.'))return;U[k].pin=BASEH;save();alert('PIN '+U[k].peran+' sudah direset ke PIN dasar. Silakan masuk dengan PIN dasar.')}
+function login(){const k=$('lu').value;if(U[k].pin!==hash($('lp').value))return alert('PIN salah');ME=k;setSess(k);lockUI();render();if(U[k].pin===BASEH)setTimeout(()=>alert('Anda masuk dengan PIN dasar. Segera ganti PIN di Pengaturan > Akun pengurus.'),300)}
+function logout(){if(ROLE){sbOut();return}cctvOK=false;setOK=false;localStorage.removeItem('rt_session');ME=null;lockUI()}
+function chPin(){if(!ME)return;if(U[ME].pin!==hash($('pLama').value))return alert('PIN saat ini salah');if(!/^\d{4,8}$/.test($('pBaru').value))return alert('PIN baru 4-8 angka');if(hash($('pBaru').value)===BASEH)return alert('PIN baru tidak boleh sama dengan PIN dasar');
+U[ME].pin=hash($('pBaru').value);save();$('pLama').value=$('pBaru').value='';alert('PIN diganti')}
+const oleh=()=>ROLE?RN[ROLE]+' ('+(sbEmail||'')+')':ME&&U&&U[ME]?U[ME].nama+' ('+U[ME].peran+')':'-';
+
+const tabs=[['dash','Beranda'],['warga','Data Warga'],['iuran','Iuran'],['kas','Buku Kas'],['lap','Laporan'],['dok','Dokumen'],['surat','Surat Pengantar'],['cctv','Keamanan CCTV'],['set','Pengaturan']];
+$('nav').innerHTML=tabs.map(([k,n])=>`<button id="n_${k}" onclick="go('${k}')">${n}</button>`).join('');
+function go(k){if(ROLE){if(!RA[ROLE].includes(k))k=RA[ROLE][0];if(ROLE==='keamanan')cctvOK=true}if(!$('p_'+k))k='dash';if(ME)setSess(ME);localStorage.setItem('rt_tab',(k==='cctv'||k==='set')?'dash':k);if((k==='cctv'&&!cctvOK)||(k==='set'&&!setOK)){pinModal(k==='set'?'Pengaturan':'Keamanan CCTV').then(ok=>{if(ok){if(k==='cctv')cctvOK=true;else setOK=true;go(k)}});return}if(k!=='cctv')cctvOK=false;if(k!=='set')setOK=false;document.querySelectorAll('.pg').forEach(e=>e.classList.remove('on'));$('p_'+k).classList.add('on');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));$('n_'+k).classList.add('on');render()}
+
+let editId=null;
+function saveW(){const n=$('wNama').value.trim(),a=$('wAlamat').value.trim(),w=fixWa($('wWa').value);
+if(!n||!a||!w)return alert('Nama, alamat, dan WhatsApp wajib diisi');
+const nik=$('wNik').value.trim();if(nik&&!/^\d{16}$/.test(nik))return alert('NIK harus 16 digit angka');
+const d={nama:n,nik,kk:$('wKk').value.trim(),alamat:a,wa:w,status:$('wStatus').value,jiwa:+$('wJiwa').value||1,pek:$('wPek').value,tmp:$('wTmp').value,lhr:$('wLhr').value,jk:$('wJk').value,agama:$('wAgama').value,kawin:$('wKawin').value,ang:$('wAng').value};
+if(editId)Object.assign(W.find(x=>x.id===editId),d);else W.push({id:uid(),...d});save();resetW();render()}
+function resetW(){editId=null;$('fwT').textContent='Tambah';['wNama','wNik','wKk','wAlamat','wWa','wPek','wAng','wTmp','wLhr'].forEach(i=>$(i).value='');$('wJiwa').value=1}
+function editW(id){const w=W.find(x=>x.id===id);editId=id;$('fwT').textContent='Ubah';
+$('wNama').value=w.nama;$('wNik').value=w.nik;$('wKk').value=w.kk;$('wAlamat').value=w.alamat;$('wWa').value=w.wa;$('wStatus').value=w.status;$('wJiwa').value=w.jiwa;$('wPek').value=w.pek;$('wAng').value=w.ang;$('wTmp').value=w.tmp||'';$('wLhr').value=w.lhr||'';$('wJk').value=w.jk||'Laki-laki';$('wAgama').value=w.agama||'Islam';$('wKawin').value=w.kawin||'Kawin';window.scrollTo(0,0)}
+function delW(id){const w=W.find(x=>x.id===id);if(!confirm('Hapus data '+w.nama+' beserta catatan pembayarannya?'))return;W=W.filter(x=>x.id!==id);Object.keys(T).forEach(k=>{if(k.split('|')[1]===id)delete T[k]});K=K.filter(x=>!(x.ref&&x.ref.split('|')[1]===id));save();render()}
+function renW(){const q=$('cariW').value.toLowerCase();
+$('tbW').innerHTML=W.filter(w=>(w.nama+w.alamat).toLowerCase().includes(q)).map(w=>`<tr><td>${esc(w.nama)}<br><small>${esc(w.wa)}${w.nik?' \u00b7 NIK '+esc(w.nik):''}</small>${w.ang?'<br><small>Anggota: '+esc(w.ang).replace(/\n/g,'; ')+'</small>':''}</td><td>${esc(w.alamat)}</td><td>${esc(w.status)}</td><td>${w.jiwa}</td>
+<td><div class="row" style="margin:0"><button class="b s" onclick="editW('${w.id}')">Ubah</button><button class="b d" onclick="delW('${w.id}')">Hapus</button></div></td></tr>`).join('')||'<tr><td colspan=5>Belum ada data warga</td></tr>'}
+const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+function dl(n,c,t){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:t}));a.download=n;a.click()}
+function expW(){dl('data_warga.csv',['nama,nik,kk,alamat,wa,status,jiwa,pekerjaan'].concat(W.map(w=>[w.nama,w.nik,w.kk,w.alamat,w.wa,w.status,w.jiwa,w.pek].map(q).join(','))).join('\n'),'text/csv')}
+function impW(el){const r=new FileReader();r.onload=()=>{r.result.split(/\r?\n/).slice(1).forEach(l=>{if(!l.trim())return;const p=l.split(',').map(x=>x.replace(/^"|"$/g,'').trim());
+if(p[0]&&p[3]&&p[4])W.push({id:uid(),nama:p[0],nik:p[1]||'',kk:p[2]||'',alamat:p[3],wa:fixWa(p[4]),status:p[5]||'Pemilik',jiwa:+p[6]||1,pek:p[7]||'',ang:''})});save();renW();alert('Impor selesai')};r.readAsText(el.files[0]);el.value=''}
+
+function addI(){const n=$('iNama').value.trim(),m=+$('iNom').value;if(!n||!m)return alert('Lengkapi data iuran');I.push({id:uid(),nama:n,nom:m});$('iNama').value=$('iNom').value='';save();render()}
+function delI(id){if(!confirm('Hapus jenis iuran? Catatan pembayaran lama tetap tersimpan.'))return;I=I.filter(x=>x.id!==id);save();render()}
+const rk=(y,m,w,i)=>`${y}-${String(m).padStart(2,'0')}|${w}|${i}`;
+function toggleP(wid,iid,y,m){const k=rk(y,m,wid,iid),i=I.find(x=>x.id===iid),w=W.find(x=>x.id===wid);
+if(T[k]){if(!confirm('Batalkan pembayaran '+w.nama+' - '+BLN[m-1]+' '+y+'?')){renT();return}delete T[k];K=K.filter(x=>x.ref!==k)}
+else{T[k]={tgl:today(),oleh:oleh(),nom:i.nom};K.push({id:uid(),tgl:today(),ket:`Iuran ${i.nama} ${BLN[m-1]} ${y} - ${w.nama}`,jenis:'in',nom:i.nom,ref:k,oleh:oleh()})}
+save();renT();renDash()}
+function renT(){const sel=$('fI');if(!sel.options.length||sel.dataset.n!=String(I.length)){sel.innerHTML=I.map(i=>`<option value="${i.id}">${esc(i.nama)} \u2014 ${rp(i.nom)}/bln</option>`).join('');sel.dataset.n=I.length}
+const ys=$('fY');if(!ys.options.length)ys.innerHTML=[CY-1,CY,CY+1].map(y=>`<option ${y===CY?'selected':''}>${y}</option>`).join('');
+const iid=sel.value,y=+ys.value,i=I.find(x=>x.id===iid);if(!i){$('mx').innerHTML='<tr><td>Belum ada jenis iuran</td></tr>';return}
+let h='<thead><tr><th>Warga</th>'+BLN.map((b,n)=>`<th class="${y===CY&&n+1===CM?'cur':''}">${b}</th>`).join('')+'<th>Total</th></tr></thead><tbody>';
+const tot=Array(12).fill(0);
+W.forEach(w=>{let c=0;h+=`<tr><td>${esc(w.nama)}<br><small>${esc(w.alamat)}</small></td>`;
+for(let m=1;m<=12;m++){const r=T[rk(y,m,w.id,iid)];if(r){c++;tot[m-1]++}
+h+=`<td class="${y===CY&&m===CM?'cur':''}"><input type="checkbox" ${r?'checked':''} title="${r?esc('Dicatat '+r.oleh+' pada '+r.tgl):''}" onchange="toggleP('${w.id}','${iid}',${y},${m})"></td>`}
+h+=`<td><b>${c}</b>/12</td></tr>`});
+h+='</tbody><tfoot><tr><th>Sudah bayar</th>'+tot.map(t=>`<th>${t}/${W.length}</th>`).join('')+'<th></th></tr></tfoot>';
+$('mx').innerHTML=W.length?h:'<tr><td>Isi data warga terlebih dahulu</td></tr>';
+$('infoI').textContent=`${i.nama}: ${rp(i.nom)} per KK per bulan. Terkumpul bulan ini: ${rp(tot[CM-1]*i.nom)} dari ${rp(W.length*i.nom)}.`}
+function expT(){const iid=$('fI').value,y=+$('fY').value,i=I.find(x=>x.id===iid);
+dl(`iuran_${i.nama}_${y}.csv`,['nama,alamat,'+BLN.join(',')].concat(W.map(w=>[w.nama,w.alamat].concat(BLN.map((b,n)=>T[rk(y,n+1,w.id,iid)]?'Lunas':'')).map(q).join(','))).join('\n'),'text/csv')}
+function msg(w,i){return S.tpl.replaceAll('{nama}',w.nama).replaceAll('{iuran}',i.nama).replaceAll('{nominal}',rp(i.nom)).replaceAll('{bulan}',bulan).replaceAll('{rt}',S.rt||'RT').replaceAll('{bayar}',S.bayar||'-').replaceAll('{link}',S.link||'')}
+function remindMonth(){const i=I.find(x=>x.id===$('fI').value);if(!i)return;const l=W.filter(w=>!T[rk(CY,CM,w.id,i.id)]);
+if(!l.length)return alert('Semua sudah bayar bulan ini');if(!confirm(l.length+' tab WhatsApp akan dibuka satu per satu. Lanjut?'))return;
+l.forEach((w,n)=>setTimeout(()=>window.open('https://wa.me/'+w.wa+'?text='+encodeURIComponent(msg(w,i)),'_blank'),n*1200))}
+
+function addK(){const n=+$('kNom').value,k=$('kKet').value.trim();if(!n||!k)return alert('Isi keterangan dan nominal');
+K.push({id:uid(),tgl:$('kTgl').value||today(),ket:k,jenis:$('kJenis').value,nom:n,oleh:oleh()});$('kNom').value=$('kKet').value='';save();render()}
+function delK(id){const x=K.find(a=>a.id===id);if(!confirm('Hapus transaksi ini?'))return;if(x.ref)delete T[x.ref];K=K.filter(a=>a.id!==id);save();render()}
+const saldo=()=>K.reduce((a,x)=>a+(x.jenis==='in'?x.nom:-x.nom),0);
+function renK(){let s=0;const rows=[...K].sort((a,b)=>a.tgl.localeCompare(b.tgl));
+$('tbK').innerHTML=rows.map(x=>{s+=x.jenis==='in'?x.nom:-x.nom;return`<tr><td>${x.tgl}</td><td>${esc(x.ket)}</td><td><small>${esc(x.oleh||'')}</small></td><td class="in">${x.jenis==='in'?rp(x.nom):''}</td><td class="out">${x.jenis==='out'?rp(x.nom):''}</td><td>${rp(s)}</td><td><button class="b d" onclick="delK('${x.id}')">\u00d7</button></td></tr>`}).join('')||'<tr><td colspan=7>Belum ada transaksi</td></tr>'}
+function stat(){const p=`${CY}-${String(CM).padStart(2,'0')}`;let tag=0,kol=0;W.forEach(w=>I.forEach(i=>{tag+=i.nom;if(T[rk(CY,CM,w.id,i.id)])kol+=i.nom}));
+const m=K.filter(x=>x.tgl.startsWith(p));return{tag,kol,mi:m.filter(x=>x.jenis==='in').reduce((a,x)=>a+x.nom,0),mo:m.filter(x=>x.jenis==='out').reduce((a,x)=>a+x.nom,0),m}}
+const belum=w=>I.filter(i=>!T[rk(CY,CM,w.id,i.id)]);
+function lapText(){const s=stat();let t=`*LAPORAN KAS ${S.rt||'RT'} - ${bulan}*\n\nPemasukan: ${rp(s.mi)}\nPengeluaran: ${rp(s.mo)}\nSaldo kas: ${rp(saldo())}\nIuran terkumpul: ${rp(s.kol)} dari ${rp(s.tag)}\n\n*Rincian pengeluaran:*\n`;
+const o=s.m.filter(x=>x.jenis==='out');t+=o.length?o.map(x=>`- ${x.ket}: ${rp(x.nom)}`).join('\n'):'- (tidak ada)';
+t+=`\n\nBelum lunas: ${W.filter(w=>belum(w).length).length} KK`;return t}
+function renLap(){const s=stat();$('lap').innerHTML=`<p><b>${esc(S.rt||'RT')}</b> \u2014 ${bulan}</p><table><tr><td>Pemasukan bulan ini</td><td class="in">${rp(s.mi)}</td></tr><tr><td>Pengeluaran bulan ini</td><td class="out">${rp(s.mo)}</td></tr><tr><td>Saldo kas</td><td><b>${rp(saldo())}</b></td></tr><tr><td>Iuran terkumpul</td><td>${rp(s.kol)} / ${rp(s.tag)}</td></tr></table>
+<h2 style="margin-top:12px">Transaksi bulan ini</h2><table>${s.m.map(x=>`<tr><td>${x.tgl}</td><td>${esc(x.ket)}</td><td class="${x.jenis}">${x.jenis==='in'?'+':'-'}${rp(x.nom)}</td></tr>`).join('')||'<tr><td>Tidak ada</td></tr>'}</table>
+<h2 style="margin-top:12px">Warga belum lunas</h2><table>${W.map(w=>{const b=belum(w);return b.length?`<tr><td>${esc(w.nama)}</td><td>${esc(w.alamat)}</td><td>${b.map(i=>esc(i.nama)).join(', ')}</td></tr>`:''}).join('')||'<tr><td>Semua lunas</td></tr>'}</table>`}
+function shareLap(){window.open('https://wa.me/?text='+encodeURIComponent(lapText()),'_blank')}
+function saveS(){S.rt=$('sRT').value;S.rtn=$('sRtn').value;S.rw=$('sRw').value;S.alm=$('sAlm').value;S.kel=$('sKel').value;S.kec=$('sKec').value;S.kota=$('sKota').value;S.pos=$('sPos').value;save();render();alert('Tersimpan')}
+function backup(){dl('backup_rt_'+today()+'.json',JSON.stringify({S,W,I,T,K,U,C,CL,DM,SR,SG}),'application/json')}
+function restore(el){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!confirm('Data di perangkat ini akan diganti dengan isi file. Lanjut?'))return;S=d.S;W=d.W;I=d.I;T=d.T;K=d.K;if(d.U)U=d.U;if(d.C)C=d.C;if(d.CL)CL=d.CL;if(d.DM)DM=d.DM;if(d.SR)SR=d.SR;if(d.SG)SG=d.SG;save();location.reload()}catch(e){alert('File tidak valid')}};r.readAsText(el.files[0])}
+function renDash(){const s=stat();$('dKK').textContent=W.length;$('dJiwa').textContent=W.reduce((a,w)=>a+w.jiwa,0);$('dKol').textContent=rp(s.kol);$('dTun').textContent=rp(s.tag-s.kol);$('dSaldo').textContent=rp(saldo());
+const by={};W.forEach(w=>by[w.status]=(by[w.status]||0)+1);$('rekap').innerHTML=Object.keys(by).map(k=>`${esc(k)}: <b>${by[k]}</b> KK`).join(' &nbsp;|&nbsp; ')||'Belum ada data warga'}
+function render(){if(!ME||(!U&&!ROLE))return;$('hd').textContent=S.rt?'\u00b7 '+S.rt:'';document.querySelectorAll('.bln').forEach(e=>e.textContent=bulan);
+renDash();$('listI').innerHTML=I.map(i=>`<div class="row">${esc(i.nama)} \u2014 ${rp(i.nom)}/bln <button class="b d" onclick="delI('${i.id}')">\u00d7</button></div>`).join('');renW();renT();renK();renLap();renDok();renCctv();renSurat()}
+
+async function hapusBulan(){const v=$('hbBulan').value;if(!v)return alert('Pilih bulan dulu');
+if(!confirm('Hapus semua catatan pembayaran dan transaksi kas bulan '+v+'?')||!(await cekPin()))return;
+Object.keys(T).forEach(k=>{if(k.startsWith(v+'|'))delete T[k]});K=K.filter(x=>!(x.ref&&x.ref.startsWith(v+'|'))&&!(!x.ref&&x.tgl.startsWith(v)));save();render();alert('Data bulan '+v+' dihapus')}
+async function hapusWarga(){if(!confirm('Hapus SEMUA data warga beserta catatan pembayarannya?')||!(await cekPin()))return;W=[];T={};K=K.filter(x=>!x.ref);save();render();alert('Data warga dihapus')}
+async function hapusKeu(){if(!confirm('Hapus SEMUA catatan pembayaran iuran dan buku kas? Data warga tetap ada.')||!(await cekPin()))return;T={};K=[];save();render();alert('Catatan iuran dan kas dihapus')}
+async function resetAll(){if(!confirm('Reset total: semua data dan akun pengurus dihapus.')||!(await cekPin()))return;if(prompt('Ketik HAPUS untuk konfirmasi akhir:')!=='HAPUS')return;
+try{if(sb)await sb.from('rt_state').delete().neq('key','__')}catch(e){}try{indexedDB.deleteDatabase('rt_files')}catch(e){}Object.keys(localStorage).filter(k=>k.startsWith('rt_')).forEach(k=>localStorage.removeItem(k));sessionStorage.clear();location.reload()}
+
+let cctvOK=false;
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('rt_files',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function idbPut(k,b){const d=await idb();return new Promise((res,rej)=>{const t=d.transaction('f','readwrite');t.objectStore('f').put(b,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}
+async function idbGet(k){const d=await idb();return new Promise((res,rej)=>{const q=d.transaction('f').objectStore('f').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
+async function idbDel(k){const d=await idb();return new Promise((res,rej)=>{const t=d.transaction('f','readwrite');t.objectStore('f').delete(k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}
+async function addDok(){const j=$('dJudul').value.trim(),f=$('dFile').files[0];if(!j||!f)return alert('Isi judul dan pilih file');
+if(f.size>10*1024*1024)return alert('Ukuran file maksimal 10 MB');const id=uid();
+{if(!sb)return alert('Mode offline: dokumen butuh koneksi online');const up=await sb.storage.from('dokumen').upload(id,f,{contentType:f.type||'application/octet-stream'});if(up.error)return alert('Gagal mengunggah: '+up.error.message)}
+DM.unshift({id,judul:j,kat:$('dKat').value,untuk:$('dUntuk').value||'Semua warga',tgl:today(),nama:f.name,tipe:f.type,ukuran:f.size,oleh:oleh()});save();$('dJudul').value=$('dUntuk').value='';$('dFile').value='';renDok()}
+async function bukaDok(id,unduh){const m=DM.find(x=>x.id===id);if(!sb)return alert('Butuh koneksi online');const r=await sb.storage.from('dokumen').createSignedUrl(id,300,unduh?{download:m.nama}:undefined);if(r.error)return alert('File tidak ditemukan: '+r.error.message);window.open(r.data.signedUrl,'_blank')}
+async function delDok(id){if(!confirm('Hapus dokumen ini?'))return;if(sb)await sb.storage.from('dokumen').remove([id]);DM=DM.filter(x=>x.id!==id);save();renDok()}
+const kb=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+function renDok(){const q=($('cariD').value||'').toLowerCase();
+$('tbD').innerHTML=DM.filter(d=>(d.judul+d.kat).toLowerCase().includes(q)).map(d=>`<tr><td>${esc(d.judul)}<br><small>${esc(d.nama)} \u00b7 ${kb(d.ukuran)} \u00b7 ${esc(d.oleh)}</small></td><td>${esc(d.kat)}</td><td>${esc(d.untuk)}</td><td>${d.tgl}</td>
+<td><div class="row" style="margin:0"><button class="b s" onclick="bukaDok('${d.id}')">Buka</button><button class="b s" onclick="bukaDok('${d.id}',1)">Unduh</button><button class="b d" onclick="delDok('${d.id}')">Hapus</button></div></td></tr>`).join('')||'<tr><td colspan=5>Belum ada dokumen</td></tr>';}
+
+function addCam(){const n=$('cNama').value.trim();if(!n)return alert('Isi nama kamera');const u=$('cUrl').value.trim();if(u&&!/^https?:\/\//i.test(u))return alert('Link harus diawali http:// atau https://');
+C.push({id:uid(),nama:n,lok:$('cLok').value,url:u});['cNama','cLok','cUrl'].forEach(i=>$(i).value='');save();renCctv()}
+async function delCam(id){if(!confirm('Hapus kamera ini dari daftar?')||!(await cekPin()))return;C=C.filter(x=>x.id!==id);save();renCctv()}
+const nowStr=()=>new Date().toLocaleString('sv-SE');
+function catatCek(id){const c=C.find(x=>x.id===id);CL.unshift({id:uid(),tipe:'cek',cam:id,camNama:c.nama,status:$('cs_'+id).value,cat:$('cc_'+id).value,waktu:nowStr(),oleh:oleh()});save();renCctv()}
+function addInsiden(){const u=$('iUr').value.trim();if(!u)return alert('Isi uraian kejadian');CL.unshift({id:uid(),tipe:'kejadian',camNama:$('iLok').value||'-',status:'Kejadian',cat:u,waktu:nowStr(),oleh:oleh()});$('iUr').value=$('iLok').value='';save();renCctv()}
+function renCctv(){$('cctvLock').style.display=cctvOK?'none':'block';$('cctvWrap').style.display=cctvOK?'block':'none';if(!cctvOK)return;
+const td=nowStr().slice(0,10),al=[];
+$('tbC').innerHTML=C.map(c=>{const l=CL.find(x=>x.tipe==='cek'&&x.cam===c.id);
+if(!l)al.push(c.nama+': belum pernah dicek');else{if(l.status!=='Normal')al.push(c.nama+': terakhir '+l.status);if(l.waktu.slice(0,10)!==td)al.push(c.nama+': belum dicek hari ini')}
+return`<tr><td>${esc(c.nama)}<br><small>${esc(c.lok||'')}</small></td><td><small>${l?esc(l.waktu)+'<br>'+esc(l.status):'-'}</small></td>
+<td><select id="cs_${c.id}"><option>Normal</option><option>Gambar buram</option><option>Offline</option><option>Rusak</option><option>Perlu perbaikan</option></select></td><td><input id="cc_${c.id}" placeholder="Catatan"></td>
+<td><div class="row" style="margin:0"><button class="b w" onclick="catatCek('${c.id}')">Catat</button>${c.url?`<button class="b s" onclick="window.open('${esc(c.url)}','_blank')">Buka</button>`:''}<button class="b d" onclick="delCam('${c.id}')">Hapus</button></div></td></tr>`}).join('')||'<tr><td colspan=5>Belum ada kamera. Tambahkan di bawah.</td></tr>';
+$('cctvAlert').innerHTML=al.length?`<div class="box" style="border-left:4px solid #f59e0b"><b>Perlu perhatian</b><br>${al.map(esc).join('<br>')}</div>`:(C.length?'<div class="box" style="border-left:4px solid #16a34a">Semua kamera normal dan sudah dicek hari ini.</div>':'');
+$('tbL').innerHTML=CL.slice(0,100).map(x=>`<tr><td><small>${esc(x.waktu)}</small></td><td>${x.tipe==='kejadian'?'Kejadian: ':''}${esc(x.camNama)}</td><td class="${x.status==='Normal'?'in':'out'}">${esc(x.status)}</td><td>${esc(x.cat||'')}</td><td><small>${esc(x.oleh)}</small></td></tr>`).join('')||'<tr><td colspan=5>Belum ada riwayat</td></tr>'}
+function expCctv(){dl('riwayat_cctv.csv',['waktu,jenis,kamera_lokasi,kondisi,catatan,petugas'].concat(CL.map(x=>[x.waktu,x.tipe,x.camNama,x.status,x.cat||'',x.oleh].map(q).join(','))).join('\n'),'text/csv')}
+
+S=Object.assign({rtn:'011',rw:'002',alm:'Jl. Dharma Wanita IV',kel:'Rawa Buaya',kec:'Cengkareng',kota:'Jakarta Barat',pos:'11740'},S);
+const ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+const spF={nama:'spNama',tmp:'spTmp',lhr:'spLhr',jk:'spJk',agama:'spAgama',kawin:'spKawin',wn:'spWn',nik:'spNik',pek:'spPek',alm:'spAlm',perlu:'spPerlu',jenis:'spJenis',no:'spNo',tgl:'spTgl',ketua:'spKetua'};
+const fdt=d=>d?new Date(d+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'..............';
+const dots=(v,n=20)=>v?esc(v):'.'.repeat(n);
+function spVals(){const v={};Object.keys(spF).forEach(k=>v[k]=$(spF[k]).value);v.useTtd=$('spUseTtd').checked;v.useSt=$('spUseSt').checked;return v}
+function spSet(v){Object.keys(spF).forEach(k=>{if(v[k]!==undefined)$(spF[k]).value=v[k]});if(v.useTtd!==undefined)$('spUseTtd').checked=v.useTtd;if(v.useSt!==undefined)$('spUseSt').checked=v.useSt;spDraw()}
+function spFill(){const w=W.find(x=>x.id===$('spWarga').value);if(!w)return spDraw();
+spSet({nama:w.nama,nik:w.nik||'',pek:w.pek||'',alm:w.alamat||'',tmp:w.tmp||'',lhr:w.lhr||'',jk:w.jk||'Laki-laki',agama:w.agama||'Islam',kawin:w.kawin||'Kawin'})}
+function spAuto(){const y=new Date().getFullYear(),n=SR.filter(x=>(x.tgl||'').startsWith(String(y))).length+1;
+$('spNo').value=String(n).padStart(3,'0')+'/RT.'+S.rtn+'/'+ROM[new Date().getMonth()]+'/'+y;spDraw()}
+function spImg(el,key){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=500,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);SG[key]=c.toDataURL('image/png');save();el.value='';renSurat()};im.src=r.result};r.readAsDataURL(f)}
+function spDelImg(k){SG[k]=null;save();renSurat()}
+function spHtml(v){const rtl='RT '+S.rtn+' RW '+S.rw,l2=['Kelurahan '+S.kel,'Kecamatan '+S.kec,S.kota].filter(x=>x.trim().length>10||x===S.kota).map(esc).join(', ');
+const peng=/Pengantar/.test(v.jenis),lahir=(v.tmp?esc(v.tmp)+', ':'')+fdt(v.lhr);
+const isi=peng?`Dengan ini menerangkan bahwa orang tersebut di atas adalah benar warga kami yang berdomisili di wilayah ${rtl}, ${esc(S.alm)}, Kelurahan ${esc(S.kel)}, dan berkelakuan baik. Surat ini dibuat sebagai pengantar untuk keperluan <b>${esc(v.jenis.replace('Surat Pengantar ',''))}</b>${v.perlu?' ('+esc(v.perlu)+')':''} ke instansi yang berwenang.`
+:`Dengan ini menerangkan bahwa orang tersebut di atas adalah benar warga kami yang berdomisili di wilayah ${rtl}, ${esc(S.alm)}, Kelurahan ${esc(S.kel)}. Surat keterangan ini dibuat untuk keperluan <b>${v.perlu?esc(v.perlu):esc(v.jenis.replace('Surat Keterangan ',''))}</b>.`;
+const sig=`<div style="position:relative;height:104px">${v.useSt&&SG.stempel?`<img src="${SG.stempel}" style="position:absolute;left:50%;margin-left:-65px;top:0;height:104px;opacity:.8">`:''}${v.useTtd&&SG.ttd?`<img src="${SG.ttd}" style="position:absolute;left:50%;margin-left:-45px;top:18px;height:66px">`:''}</div>`;
+return `<div class="kop"><b>RUKUN TETANGGA ${esc(S.rtn)} / RUKUN WARGA ${esc(S.rw)}</b><br>Kelurahan ${esc(S.kel)}, Kecamatan ${esc(S.kec)}, ${esc(S.kota)}<br>${esc(S.alm)}${S.pos?' - Kode Pos '+esc(S.pos):''}</div>
+<h3>${esc(v.jenis.toUpperCase())}</h3><p class="no">Nomor: ${dots(v.no,22)}</p>
+<p>Yang bertanda tangan di bawah ini, Ketua ${rtl}, menerangkan bahwa:</p>
+<table><tr><td>Nama</td><td>: ${dots(v.nama,30)}</td></tr><tr><td>Tempat/Tgl Lahir</td><td>: ${lahir}</td></tr><tr><td>Jenis Kelamin</td><td>: ${esc(v.jk)}</td></tr><tr><td>Agama</td><td>: ${esc(v.agama)}</td></tr><tr><td>Status Perkawinan</td><td>: ${esc(v.kawin)}</td></tr><tr><td>Kewarganegaraan</td><td>: ${esc(v.wn)}</td></tr><tr><td>NIK</td><td>: ${dots(v.nik,20)}</td></tr><tr><td>Pekerjaan</td><td>: ${dots(v.pek,20)}</td></tr><tr><td>Alamat</td><td>: ${dots(v.alm,30)}</td></tr></table>
+<p style="margin-top:10px">${isi}</p><p>Demikian surat ini dibuat dengan sebenarnya agar dapat dipergunakan sebagaimana mestinya.</p>
+<div class="ttd"><div>Mengetahui,<br>Ketua RW ${esc(S.rw)}<br><div style="height:104px"></div>( ........................... )</div><div>${esc(S.kota)}, ${fdt(v.tgl)}<br>Ketua RT ${esc(S.rtn)}${sig}<u>${dots(v.ketua,22)}</u></div></div>`}
+function spDraw(){$('spPaper').innerHTML=spHtml(spVals())}
+function spText(v){const rtl='RT '+S.rtn+' RW '+S.rw;return `*${v.jenis.toUpperCase()}*\n${rtl}, Kel. ${S.kel}, Kec. ${S.kec}, ${S.kota}\nNomor: ${v.no||'-'}\n\nNama: ${v.nama}\nTempat/Tgl Lahir: ${(v.tmp?v.tmp+', ':'')+fdt(v.lhr)}\nNIK: ${v.nik||'-'}\nPekerjaan: ${v.pek||'-'}\nAlamat: ${v.alm}\nKeperluan: ${v.perlu||v.jenis}\n\nBenar warga ${rtl}, ${S.alm}. Surat dibuat ${fdt(v.tgl)}.\nKetua ${rtl}: ${v.ketua||'-'}`}
+function spWA(){const v=spVals();if(!v.nama)return alert('Isi nama warga dulu');const w=W.find(x=>x.id===$('spWarga').value);
+const msgT=`Yth. Bapak/Ibu ${v.nama}, berikut surat dari ${'RT '+S.rtn+' RW '+S.rw}:\n\n`+spText(v)+'\n\nSurat asli bertanda tangan dan stempel diambil/diterima dari pengurus RT.';
+window.open('https://wa.me/'+(w?w.wa:'')+'?text='+encodeURIComponent(msgT),'_blank')}
+function spSave(quiet){const v=spVals();if(!v.nama)return quiet?0:alert('Isi nama warga dulu');
+const ex=SR.find(x=>x.data.no&&x.data.no===v.no&&x.data.nama===v.nama);const it={id:ex?ex.id:uid(),no:v.no,nama:v.nama,jenis:v.jenis,tgl:v.tgl,oleh:oleh(),data:v};
+if(ex)Object.assign(ex,it);else SR.unshift(it);save();renSurat();if(!quiet)alert('Tersimpan di arsip')}
+function spPrint(){const v=spVals();if(!v.nama)return alert('Isi nama warga dulu');if(!v.no)spAuto();spSave(true);spDraw();setTimeout(()=>window.print(),100)}
+function spLoad(id){const x=SR.find(a=>a.id===id);spSet(x.data);window.scrollTo(0,0)}
+function spDel(id){if(!confirm('Hapus surat dari arsip?'))return;SR=SR.filter(x=>x.id!==id);save();renSurat()}
+function renSurat(){const sw=$('spWarga'),cur=sw.value;sw.innerHTML='<option value="">(isi manual)</option>'+W.map(w=>`<option value="${w.id}">${esc(w.nama)} - ${esc(w.alamat)}</option>`).join('');if(W.find(w=>w.id===cur))sw.value=cur;
+if(!$('spKetua').value&&U&&U.ketua)$('spKetua').value=U.ketua.nama;if(!$('spTgl').value)$('spTgl').value=today();
+const pv=(k,id,fk)=>$(id).innerHTML=SG[k]?`<img class="sigimg" src="${SG[k]}"><button class="b d" onclick="spDelImg('${k}')">Hapus</button> `:'<small>Belum ada gambar </small>';pv('ttd','spTtdPrev');pv('stempel','spStPrev');
+$('tbSR').innerHTML=SR.map(x=>`<tr><td>${esc(x.no)}</td><td>${esc(x.nama)}</td><td>${esc(x.jenis)}</td><td>${x.tgl}</td><td><small>${esc(x.oleh)}</small></td><td><div class="row" style="margin:0"><button class="b s" onclick="spLoad('${x.id}')">Buka</button><button class="b d" onclick="spDel('${x.id}')">Hapus</button></div></td></tr>`).join('')||'<tr><td colspan=6>Belum ada surat diarsipkan</td></tr>';spDraw()}
+document.querySelectorAll('#p_surat input,#p_surat select,#p_surat textarea').forEach(e=>{e.addEventListener('input',spDraw);e.addEventListener('change',spDraw)});
+$('sRtn').value=S.rtn;$('sRw').value=S.rw;$('sAlm').value=S.alm;$('sKel').value=S.kel;$('sKec').value=S.kec;$('sKota').value=S.kota;$('sPos').value=S.pos;
+
+function spMakeStamp(){const c=document.createElement('canvas');c.width=c.height=500;const x=c.getContext('2d'),cx=250,cy=250,ink='rgba(28,58,160,0.92)';
+x.strokeStyle=ink;x.fillStyle=ink;[[240,6],[227,2],[150,2]].forEach(([r,w])=>{x.lineWidth=w;x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.stroke()});
+x.textAlign='center';x.textBaseline='middle';
+function arc(t,r,sz,top){x.font='bold '+sz+'px Arial';const step=sz*0.72/r,tot=step*t.length;
+for(let i=0;i<t.length;i++){const a=top?(-Math.PI/2-tot/2+(i+.5)*step):(Math.PI/2+tot/2-(i+.5)*step);x.save();x.translate(cx+r*Math.cos(a),cy+r*Math.sin(a));x.rotate(top?a+Math.PI/2:a-Math.PI/2);x.fillText(t[i],0,0);x.restore()}}
+arc(('RUKUN TETANGGA '+S.rtn+' RW '+S.rw).toUpperCase(),192,31,true);arc(('KEL. '+S.kel+' - KEC. '+S.kec).toUpperCase(),192,24,false);
+x.font='bold 55px Arial';x.fillText('RT '+S.rtn,cx,cy-42);x.fillText('RW '+S.rw,cx,cy+15);x.font='bold 22px Arial';x.fillText(S.kota.toUpperCase(),cx,cy+68);
+SG.stempel=c.toDataURL('image/png');save();renSurat()}
+
+let setOK=false,_pin='',_pinRes=null,pmFail=0,pmLock=0;
+function pinModal(t){return new Promise(res=>{if(_pinRes)_pinRes(false);_pinRes=res;_pin='';$('pmT').textContent=t||'Masukkan PIN';$('pmErr').textContent='';pmDots();$('pm').style.display='flex'})}
+function cekPin(t){return pinModal(t||'Konfirmasi tindakan')}
+function pmDots(){$('pmDots').innerHTML=Array.from({length:Math.max(4,_pin.length)}).map((_,i)=>`<i class="${i<_pin.length?'f':''}"></i>`).join('')}
+function pmKey(d){if(_pin.length<8){_pin+=d;pmDots()}}
+function pmDel(){_pin=_pin.slice(0,-1);pmDots()}
+function pmClose(ok){$('pm').style.display='none';const r=_pinRes;_pinRes=null;_pin='';if(r)r(ok)}
+function pmOk(){if(Date.now()<pmLock){$('pmErr').textContent='Terlalu banyak percobaan. Coba lagi '+Math.ceil((pmLock-Date.now())/1000)+' dtk';return}
+if(!_pin)return;if(ME&&U&&U[ME]&&U[ME].pin===hash(_pin)){pmFail=0;pmClose(true);return}
+pmFail++;_pin='';pmDots();const c=document.querySelector('.pmc');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');
+if(pmFail>=5){pmLock=Date.now()+30000;pmFail=0;$('pmErr').textContent='Terkunci 30 detik'}else $('pmErr').textContent='PIN salah ('+pmFail+'/5)'}
+document.addEventListener('keydown',e=>{if($('pm').style.display!=='flex')return;if(/^\d$/.test(e.key))pmKey(e.key);else if(e.key==='Backspace')pmDel();else if(e.key==='Enter')pmOk();else if(e.key==='Escape')pmClose(false)});
+
+let sb=null,sbEmail='',sbLast={},sbTimer=null;
+const S0=v=>Object.assign({rt:'',rtn:'011',rw:'002',alm:'Jl. Dharma Wanita IV',kel:'Rawa Buaya',kec:'Cengkareng',kota:'Jakarta Barat',pos:'11740',tpl:''},v);
+const SBK={set:()=>S,warga:()=>W,iuran:()=>I,bayar:()=>T,kas:()=>K,users:()=>U,cctv:()=>C,cctvlog:()=>CL,docs:()=>DM,surat:()=>SR,sign:()=>SG};
+const SBSET={set:v=>{S=S0(v)},warga:v=>{W=v},iuran:v=>{I=v},bayar:v=>{T=v},kas:v=>{K=v},users:v=>{U=v},cctv:v=>{C=v},cctvlog:v=>{CL=v},docs:v=>{DM=v},surat:v=>{SR=v},sign:v=>{SG=v}};
+function sbStat(t){const e=$('sbst');if(e)e.textContent=(t==='Online'?'\u25cf ':'\u26a0 ')+t}
+function sbPush(now){clearTimeout(sbTimer);if(!sb)return;sbTimer=setTimeout(async()=>{const rows=[];
+Object.keys(SBK).forEach(k=>{const v=SBK[k]();if(v===null||v===undefined)return;const s=JSON.stringify(v);if(s!==sbLast[k])rows.push({key:k,value:v,updated_by:sbEmail,updated_at:new Date().toISOString(),_s:s})});
+if(!rows.length)return;const r=await sb.from('rt_state').upsert(rows.map(({_s,...x})=>x));
+if(r.error){sbStat('Gagal sinkron');return}rows.forEach(x=>sbLast[x.key]=x._s);sbStat('Online')},now?0:400)}
+async function sbPull(){const r=await sb.from('rt_state').select('key,value');if(r.error)throw r.error;
+(r.data||[]).forEach(x=>{if(SBSET[x.key]&&x.value!==null){SBSET[x.key](x.value);sbLast[x.key]=JSON.stringify(x.value);localStorage.setItem('rt_'+x.key,sbLast[x.key])}});sbPush(true)}
+function sbLive(){sb.channel('rt-live').on('postgres_changes',{event:'*',schema:'public',table:'rt_state'},p=>{const r=p.new;if(!r||!r.key||!SBSET[r.key]||r.value===null)return;
+const s=JSON.stringify(r.value);if(s===sbLast[r.key])return;SBSET[r.key](r.value);sbLast[r.key]=s;localStorage.setItem('rt_'+r.key,s);render()}).subscribe(st=>{if(st==='SUBSCRIBED')sbStat('Online');else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT')sbStat('Terputus')})}
+function sbGo(){setRole();lockUI();go(localStorage.getItem('rt_tab')||'dash')}
+async function sbStart(sess){sbEmail=sess.user.email;$('sbLock').style.display='none';try{await sbPull();sbStat('Online')}catch(e){sbStat('Offline (data lokal)')}sbLive();setInterval(()=>sbPush(true),20000);sbGo()}
+async function sbBoot(){if(!window.supabase||SB_URL.startsWith('ISI')){$('sbLock').style.display='flex';$('sbMsg').textContent='Konfigurasi Supabase belum diisi (SB_URL dan SB_KEY di bagian atas file).';$('sbOff').style.display='inline-block';return}
+sb=window.supabase.createClient(SB_URL,SB_KEY);const r=await sb.auth.getSession();if(!r.data.session){$('sbLock').style.display='flex';return}await sbStart(r.data.session)}
+async function sbLogin(){if(!sb)return $('sbMsg').textContent='Konfigurasi Supabase belum diisi';const r=await sb.auth.signInWithPassword({email:$('sbE').value.trim(),password:$('sbP').value});
+if(r.error){$('sbMsg').textContent='Gagal masuk: '+r.error.message;return}await sbStart(r.data.session)}
+function sbOffline(){$('sbLock').style.display='none';sbStat('Mode offline');sbGo()}
+async function sbOut(){if(sb)await sb.auth.signOut();location.reload()}
+$('sRT').value=S.rt;$('kTgl').value=today();
+let ROLE=null;const RA={pengurus:['dash','warga','iuran','kas','lap'],keamanan:['cctv']},RN={pengurus:'Pengurus',keamanan:'Keamanan'};
+function setRole(){const e=(typeof sbEmail==='string'?sbEmail:'').toLowerCase();ROLE=(S.roles||{})[e]||null;if(ROLE&&!RA[ROLE])ROLE=null;if(ROLE)ME='__r';
+document.body.classList.remove('r-pengurus','r-keamanan');if(ROLE)document.body.classList.add('r-'+ROLE);
+document.querySelectorAll('nav button').forEach(b=>{b.style.display=(!ROLE||RA[ROLE].includes(b.id.slice(2)))?'':'none'})}
+const _pr=window.print.bind(window);window.print=()=>{if(!ROLE)_pr()};
+function addRole(){const e=$('rEm').value.trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(e))return alert('Isi email dengan benar');if(ME==='ketua'||ME==='wakil'||!ROLE){S.roles=S.roles||{};S.roles[e]=$('rPr').value;$('rEm').value='';save();renRoles()}}
+function delRole(e){if(!confirm('Cabut akses khusus untuk '+e+'? Akun itu akan memiliki akses penuh.'))return;delete S.roles[e];save();renRoles()}
+function renRoles(){const l=$('listR');if(!l)return;l.innerHTML=Object.entries(S.roles||{}).map(([e,r])=>`<div class="row">${esc(e)} \u2014 ${RN[r]||esc(r)} <button class="b d" onclick="delRole('${esc(e)}')">\u00d7</button></div>`).join('')}
+
+let _bk='';
+function applyBrand(){const n=S.appNm||'RT Digital',k=n+'|'+(S.ic192||'').length;if(k===_bk)return;_bk=k;
+document.title=n;const a=$('appNm');if(a)a.textContent=n;
+document.querySelectorAll('link[rel=icon],link[rel=apple-touch-icon]').forEach(l=>{if(S.ic192)l.href=S.ic192});
+if(S.ic192&&S.ic512){const u=location.href.split('#')[0].replace(/[^\/]*$/,'');const m={name:n,short_name:n.slice(0,12),start_url:u+'index.html',scope:u,display:'standalone',background_color:'#0f766e',theme_color:'#0f766e',icons:[{src:S.ic192,sizes:'192x192',type:'image/jpeg'},{src:S.ic512,sizes:'512x512',type:'image/jpeg'}]};
+const l=document.querySelector('link[rel=manifest]');if(l)l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}))}}
+function imgSize(f,n){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const s=Math.min(i.width,i.height),c=document.createElement('canvas');c.width=c.height=n;c.getContext('2d').drawImage(i,(i.width-s)/2,(i.height-s)/2,s,s,0,0,n,n);ok(c.toDataURL('image/jpeg',.82))};i.onerror=no;i.src=r.result};r.onerror=no;r.readAsDataURL(f)})}
+async function saveBrand(){const n=$('aNm').value.trim(),f=$('aImg').files[0];if(!n&&!f)return alert('Isi nama baru atau pilih gambar');
+if(n)S.appNm=n;if(f){try{S.ic192=await imgSize(f,192);S.ic512=await imgSize(f,512)}catch(e){return alert('Gambar tidak bisa dibaca')}}
+_bk='';save();applyBrand();alert('Tampilan tersimpan')}
+function resetBrand(){if(!confirm('Kembalikan nama dan gambar ke bawaan?'))return;delete S.appNm;delete S.ic192;delete S.ic512;save();location.reload()}
+$('aNm').value=S.appNm||'';
+const _rd=render;render=function(){setRole();_rd.apply(this,arguments);applyBrand();renRoles()};applyBrand();
+sbBoot();
+</script><script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))</script></body></html>
