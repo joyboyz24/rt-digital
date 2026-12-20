@@ -2,6 +2,7 @@
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RT Digital</title>
 <style>
+:root{--login-bg:linear-gradient(135deg,#0f766e,#115e59 55%,#134e4a)}
 body.r-pengurus #tbW td:last-child,body.r-pengurus #p_iuran>.box:nth-child(3),body.r-pengurus #p_iuran .noprint,body.r-pengurus #p_kas>.box:first-child,body.r-pengurus #tbK td:last-child,body.r-pengurus #p_kas thead th:last-child,body.r-pengurus #p_lap .noprint{display:none!important}
 body.r-keamanan #p_cctv button.d{display:none!important}
 @media print{body.r-pengurus *{display:none!important}}
@@ -23,8 +24,9 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px;borde
 .in{color:#16a34a}.out{color:#dc2626}
 table.mx th,table.mx td{text-align:center;padding:6px 4px;min-width:44px}table.mx th:first-child,table.mx td:first-child{text-align:left;position:sticky;left:0;background:#fff;min-width:150px;z-index:1}
 table.mx input[type=checkbox]{width:20px;height:20px;cursor:pointer}
-.cur{background:#ecfdf5}.lock{position:fixed;inset:0;background:#0f766e;display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
-.lock .box{max-width:360px;width:100%}
+.cur{background:#ecfdf5}.lock{position:fixed;inset:0;background-color:#0f766e;background-image:var(--login-bg);background-size:cover;background-position:center;background-repeat:no-repeat;display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+.lock::before{content:"";position:fixed;inset:0;background:rgba(15,23,42,.34);pointer-events:none}
+.lock .box{position:relative;z-index:1;max-width:360px;width:100%;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 @media print{header,nav,.noprint{display:none}.pg{display:none}.pg.on{display:block}}
 
 .spw{display:grid;grid-template-columns:minmax(300px,400px) 1fr;gap:14px}@media(max-width:900px){.spw{grid-template-columns:1fr}}
@@ -36,7 +38,7 @@ table.mx input[type=checkbox]{width:20px;height:20px;cursor:pointer}
 .sigimg{max-height:60px;max-width:140px;border:1px dashed #cbd5e1;vertical-align:middle;margin-right:6px;background:#fff}
 @media print{#p_surat .spw{display:block}#p_surat .box{box-shadow:none;padding:0;margin:0}#spPaper{box-shadow:none;padding:0;min-height:0}main{padding:0}}
 #spPaper .ttd>div{width:46%}#spPaper .ttd{margin-top:20px}html,body{overscroll-behavior-y:contain}
-.lock{background:linear-gradient(135deg,#0f766e,#115e59 55%,#134e4a)!important}.lock .box{border-radius:20px;box-shadow:0 20px 50px #0005}
+.lock .box{border-radius:20px;box-shadow:0 20px 50px #0005}
 .pm{position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
 .pmc{background:#fff;border-radius:26px;padding:26px 22px 20px;width:100%;max-width:340px;text-align:center;box-shadow:0 24px 60px #0005;animation:pmpop .22s ease}
 .pmc h3{margin:6px 0 2px;font-size:18px}.pmc small{color:#64748b}
@@ -183,6 +185,18 @@ table.mx input[type=checkbox]{width:20px;height:20px;cursor:pointer}
 <div class="grid"><input id="aNm" placeholder="Nama aplikasi"><input id="aImg" type="file" accept="image/*"></div>
 <small>Nama dan gambar baru tampil di judul, tab, dan ikon. Ikon di layar utama HP baru berubah setelah aplikasi dihapus lalu dipasang ulang.</small>
 <div class="row"><button class="b" onclick="saveBrand()">Simpan tampilan</button><button class="b s" onclick="resetBrand()">Kembali ke bawaan</button></div></div>
+<div class="box"><h2>Background halaman login</h2>
+<div class="grid">
+<select id="bgPreset" onchange="setBgPreset(this.value)">
+<option value="teal">Hijau RT (bawaan)</option>
+<option value="aurora">Gradien teal-biru</option>
+<option value="mesh">Pola geometris lembut</option>
+<option value="custom">Foto unggahan</option>
+</select>
+<input id="bgFile" type="file" accept="image/*" onchange="saveLoginBgFile(this)">
+</div>
+<small>Foto dikompres otomatis agar ringan dan tersinkron lewat Supabase. Lapisan gelap tipis dipasang agar kotak login tetap jelas.</small>
+<div class="row"><button class="b s" onclick="resetLoginBg()">Reset background login</button></div></div>
 <div class="box"><h2>Akses akun lain (Pengurus & Keamanan)</h2>
 <div class="grid"><input id="rEm" type="email" placeholder="Email akun (sama persis dengan di Supabase)"><select id="rPr"><option value="pengurus">Pengurus</option><option value="keamanan">Keamanan</option></select></div>
 <div class="row"><button class="b" onclick="addRole()">Tambah akses</button></div><div id="listR" style="margin-top:8px"></div>
@@ -330,7 +344,7 @@ function restore(el){const r=new FileReader();r.onload=()=>{try{const d=JSON.par
 function renDash(){const s=stat();$('dKK').textContent=W.length;$('dJiwa').textContent=W.reduce((a,w)=>a+w.jiwa,0);$('dKol').textContent=rp(s.kol);$('dTun').textContent=rp(s.tag-s.kol);$('dSaldo').textContent=rp(saldo());
 const by={};W.forEach(w=>by[w.status]=(by[w.status]||0)+1);$('rekap').innerHTML=Object.keys(by).map(k=>`${esc(k)}: <b>${by[k]}</b> KK`).join(' &nbsp;|&nbsp; ')||'Belum ada data warga'}
 function render(){if(!isSbOnline()&&(!ME||(!U&&!ROLE)))return;$('hd').textContent=S.rt?'\u00b7 '+S.rt:'';document.querySelectorAll('.bln').forEach(e=>e.textContent=bulan);
-renDash();$('listI').innerHTML=I.map(i=>`<div class="row">${esc(i.nama)} \u2014 ${rp(i.nom)}/bln <button class="b d" onclick="delI('${i.id}')">\u00d7</button></div>`).join('');renW();renT();renK();renLap();renDok();renCctv();renSurat();renAkun()}
+renDash();$('listI').innerHTML=I.map(i=>`<div class="row">${esc(i.nama)} \u2014 ${rp(i.nom)}/bln <button class="b d" onclick="delI('${i.id}')">\u00d7</button></div>`).join('');renW();renT();renK();renLap();renDok();renCctv();renSurat();renAkun();applyLoginBg()}
 
 async function hapusBulan(){const v=$('hbBulan').value;if(!v)return alert('Pilih bulan dulu');
 if(!confirm('Hapus semua catatan pembayaran dan transaksi kas bulan '+v+'?')||!(await cekPin()))return;
@@ -471,6 +485,46 @@ const rows=Object.entries(roles).map(([em,pr])=>`<div class="row">${esc(em)} \u2
 el.innerHTML=`<small>Sesi aktif: <b>${esc(sbEmail||'Offline')}</b> (${esc(ROLE?RN[ROLE]:'Akses penuh / Admin')})</small>`
 +`<div style="margin-top:6px">${rows.join('')||'<small>Semua akun login Supabase selain daftar terbatas di atas memiliki akses penuh.</small>'}</div>`}
 
+const BG_PRESETS={
+  teal:'linear-gradient(135deg,#0f766e,#115e59 55%,#134e4a)',
+  aurora:'radial-gradient(circle at 20% 20%,#2dd4bf55,transparent 45%),radial-gradient(circle at 80% 80%,#0284c766,transparent 50%),linear-gradient(135deg,#0f766e,#0f172a)',
+  mesh:'repeating-linear-gradient(45deg,#ffffff12 0 12px,transparent 12px 24px),linear-gradient(135deg,#115e59,#064e3b)'
+};
+function applyLoginBg(){
+  const mode=S.loginBgMode||(S.loginBg?'custom':'teal');
+  if($('bgPreset'))$('bgPreset').value=mode;
+  let val=BG_PRESETS[mode]||BG_PRESETS.teal;
+  if(mode==='custom'&&S.loginBg)val=`url("${S.loginBg}")`;
+  document.documentElement.style.setProperty('--login-bg',val);
+}
+function setBgPreset(mode){
+  if(mode==='custom'&&!S.loginBg){alert('Pilih file foto terlebih dahulu.');$('bgPreset').value=S.loginBgMode||'teal';return;}
+  S.loginBgMode=mode;save();applyLoginBg();
+}
+function saveLoginBgFile(el){
+  const f=el.files[0];if(!f)return;
+  if(f.size>4*1024*1024)return alert('Ukuran gambar maksimal 4 MB');
+  const r=new FileReader();
+  r.onload=()=>{
+    const im=new Image();
+    im.onload=()=>{
+      const maxW=1280,s=Math.min(1,maxW/im.width);
+      const c=document.createElement('canvas');
+      c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
+      c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+      S.loginBg=c.toDataURL('image/jpeg',.78);
+      S.loginBgMode='custom';
+      save();applyLoginBg();el.value='';
+      alert('Background login tersimpan');
+    };
+    im.src=r.result;
+  };
+  r.readAsDataURL(f);
+}
+function resetLoginBg(){
+  delete S.loginBg;S.loginBgMode='teal';save();applyLoginBg();alert('Background login dikembalikan ke bawaan');
+}
+
 let _bk='';
 function applyBrand(){const n=S.appNm||'RT Digital',k=n+'|'+(S.ic192||'').length;if(k===_bk)return;_bk=k;
 document.title=n;const a=$('appNm');if(a)a.textContent=n;
@@ -483,6 +537,6 @@ if(n)S.appNm=n;if(f){try{S.ic192=await imgSize(f,192);S.ic512=await imgSize(f,51
 _bk='';save();applyBrand();alert('Tampilan tersimpan')}
 function resetBrand(){if(!confirm('Kembalikan nama dan gambar ke bawaan?'))return;delete S.appNm;delete S.ic192;delete S.ic512;save();location.reload()}
 $('aNm').value=S.appNm||'';
-const _rd=render;render=function(){setRole();_rd.apply(this,arguments);applyBrand();renRoles();renAkun()};applyBrand();
+const _rd=render;render=function(){setRole();_rd.apply(this,arguments);applyBrand();renRoles();renAkun();applyLoginBg()};applyBrand();applyLoginBg();
 sbBoot();
 </script><script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))</script></body></html>
