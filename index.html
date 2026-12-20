@@ -50,11 +50,11 @@ table.mx input[type=checkbox]{width:20px;height:20px;cursor:pointer}
 @keyframes pmpop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes pmshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
 .sbl{z-index:30!important}.sbl input{margin-top:8px}#sbMsg{color:#dc2626;font-size:13px;min-height:18px;margin-top:6px}
-#sbst{font-size:12px;background:#ffffff22;border-radius:99px;padding:2px 10px;margin-right:6px}</style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#1d4ed8"></head><body>
-<div class="lock sbl" id="sbLock" style="display:none"><div class="box"><h2>Masuk akun RT Digital</h2><small>Gunakan email dan kata sandi yang dibuat untuk Ketua RT atau Wakil RT.</small>
-<input id="sbE" type="email" placeholder="Email pengurus" autocomplete="username"><input id="sbP" type="password" placeholder="Kata sandi" autocomplete="current-password" onkeydown="if(event.key==='Enter')sbLogin()">
+#sbst{font-size:12px;background:#ffffff22;border-radius:99px;padding:2px 10px;margin-right:6px}</style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0f766e"></head><body>
+<div class="lock sbl" id="sbLock" style="display:none"><div class="box"><h2>Masuk akun RT Digital</h2><small>Gunakan email dan kata sandi Supabase untuk Ketua RT, Wakil RT, Pengurus, atau Keamanan.</small>
+<input id="sbE" type="email" placeholder="Email akun" autocomplete="username"><input id="sbP" type="password" placeholder="Kata sandi" autocomplete="current-password" onkeydown="if(event.key==='Enter')sbLogin()">
 <div id="sbMsg"></div><div class="row"><button class="b" onclick="sbLogin()">Masuk</button><button class="b s" id="sbOff" style="display:none" onclick="sbOffline()">Lanjut mode offline</button></div></div></div>
-<div class="lock" id="lock"><div class="box"><h2 id="lkT">Masuk</h2><div id="lkB"></div></div></div>
+<div class="lock" id="lock" style="display:none"><div class="box"><h2 id="lkT">Masuk</h2><div id="lkB"></div></div></div>
 <div class="pm" id="pm"><div class="pmc"><div class="pmi">🔒</div><h3 id="pmT">Masukkan PIN</h3><small>Akses khusus pengurus RT</small><div class="pmd" id="pmDots"></div><div class="pme" id="pmErr"></div><div class="pmk"><button onclick="pmKey(1)">1</button><button onclick="pmKey(2)">2</button><button onclick="pmKey(3)">3</button><button onclick="pmKey(4)">4</button><button onclick="pmKey(5)">5</button><button onclick="pmKey(6)">6</button><button onclick="pmKey(7)">7</button><button onclick="pmKey(8)">8</button><button onclick="pmKey(9)">9</button><button onclick="pmClose(false)" style="font-size:14px">Batal</button><button onclick="pmKey(0)">0</button><button onclick="pmDel()">⌫</button></div><div class="pmb"><button class="b" onclick="pmOk()">Buka</button></div></div></div>
 <header><h1 onclick="logout()" style="cursor:pointer;user-select:none" title="Ketuk untuk keluar"><span id="appNm">RT Digital</span> <small style="color:#ccfbf1" id="hd"></small> <small style="color:#99f6e4;font-weight:normal">(ketuk untuk keluar)</small></h1><div><span id="sbst"></span><small style="color:#ccfbf1" id="who"></small></div></header>
 <nav id="nav"></nav>
@@ -124,7 +124,7 @@ table.mx input[type=checkbox]{width:20px;height:20px;cursor:pointer}
 <div class="box"><h2>Unggah dokumen untuk warga</h2>
 <div class="grid"><input id="dJudul" placeholder="Judul dokumen *"><select id="dKat"><option>Pengumuman</option><option>Notulen rapat</option><option>Formulir</option><option>Laporan keuangan</option><option>Surat edaran</option><option>Lainnya</option></select><input id="dUntuk" placeholder="Ditujukan untuk (mis. Semua warga)"><input id="dFile" type="file"></div>
 <div class="row"><button class="b" onclick="addDok()">Simpan dokumen</button></div>
-<small>Maksimal 10 MB per file. File disimpan di browser perangkat ini. Jangan unggah dokumen rahasia warga tanpa izin.</small></div>
+<small>Maksimal 10 MB per file. File disimpan di Supabase Storage (online).</small></div>
 <div class="box"><h2>Daftar dokumen</h2><div class="row" style="margin:0 0 8px"><input id="cariD" placeholder="Cari judul / kategori..." oninput="renDok()" style="max-width:260px"></div>
 <div class="tw"><table><thead><tr><th>Dokumen</th><th>Kategori</th><th>Untuk</th><th>Tanggal</th><th>Aksi</th></tr></thead><tbody id="tbD"></tbody></table></div></div>
 </section>
@@ -145,7 +145,7 @@ table.mx input[type=checkbox]{width:20px;height:20px;cursor:pointer}
 <label>Keperluan / keterangan</label><textarea id="spPerlu" rows="2"></textarea>
 <label>Nama Ketua RT (tercetak di bawah tanda tangan)</label><input id="spKetua"></div>
 <div class="box"><h2>2. Tanda tangan & stempel</h2>
-<small>Unggah foto atau scan (disarankan PNG berlatar transparan). Gambar disimpan di perangkat ini.</small>
+<small>Unggah foto atau scan (disarankan PNG berlatar transparan). Gambar disinkronkan via Supabase.</small>
 <label>Tanda tangan Ketua RT</label><div><span id="spTtdPrev"></span><input id="spTtdFile" type="file" accept="image/*" onchange="spImg(this,'ttd')"></div>
 <label>Stempel RT</label><div><span id="spStPrev"></span><input id="spStFile" type="file" accept="image/*" onchange="spImg(this,'stempel')"><div class="row"><button class="b w" onclick="spMakeStamp()">Buat stempel otomatis dari data RT</button></div></div>
 <div class="row"><label style="margin:0"><input type="checkbox" id="spUseTtd" checked style="width:auto"> Pakai tanda tangan</label><label style="margin:0"><input type="checkbox" id="spUseSt" checked style="width:auto"> Pakai stempel</label></div></div>
@@ -158,8 +158,8 @@ table.mx input[type=checkbox]{width:20px;height:20px;cursor:pointer}
 </div></section>
 
 <section class="pg" id="p_cctv">
-<div id="cctvLock" class="box">Menu ini terkunci. Buka lewat tab Keamanan CCTV dan masukkan PIN.</div>
-<div id="cctvWrap" style="display:none">
+<div id="cctvLock" class="box" style="display:none">Menu ini terkunci. Buka lewat tab Keamanan CCTV.</div>
+<div id="cctvWrap">
 <div id="cctvAlert"></div>
 <div class="box"><h2>Pengecekan CCTV</h2><div class="tw"><table><thead><tr><th>Kamera</th><th>Terakhir dicek</th><th>Kondisi</th><th>Catatan</th><th>Aksi</th></tr></thead><tbody id="tbC"></tbody></table></div>
 <small>Cek tiap kamera, pilih kondisinya, lalu klik Catat. Waktu dan nama petugas tercatat otomatis.</small></div>
@@ -183,22 +183,23 @@ table.mx input[type=checkbox]{width:20px;height:20px;cursor:pointer}
 <div class="grid"><input id="aNm" placeholder="Nama aplikasi"><input id="aImg" type="file" accept="image/*"></div>
 <small>Nama dan gambar baru tampil di judul, tab, dan ikon. Ikon di layar utama HP baru berubah setelah aplikasi dihapus lalu dipasang ulang.</small>
 <div class="row"><button class="b" onclick="saveBrand()">Simpan tampilan</button><button class="b s" onclick="resetBrand()">Kembali ke bawaan</button></div></div>
-<div class="box"><h2>Akses akun lain</h2>
+<div class="box"><h2>Akses akun lain (Pengurus & Keamanan)</h2>
 <div class="grid"><input id="rEm" type="email" placeholder="Email akun (sama persis dengan di Supabase)"><select id="rPr"><option value="pengurus">Pengurus</option><option value="keamanan">Keamanan</option></select></div>
 <div class="row"><button class="b" onclick="addRole()">Tambah akses</button></div><div id="listR" style="margin-top:8px"></div>
-<small>Pengurus: melihat Beranda, Data Warga (tambah dan lihat saja), tabel Iuran (boleh mencentang), Buku Kas (lihat saja), dan Laporan (tanpa cetak). Keamanan: hanya Keamanan CCTV (tambah dan catat, tanpa hapus). Akun yang tidak terdaftar di sini memiliki akses penuh seperti Ketua/Wakil RT.</small></div>
+<small>Pengurus: Beranda, Data Warga (tambah & lihat), Iuran (centang), Buku Kas (lihat), dan Laporan (tanpa cetak). Keamanan: hanya Keamanan CCTV (tambah & catat, tanpa hapus). Akun Supabase lain yang tidak terdaftar di sini punya akses penuh seperti Ketua/Wakil RT.</small></div>
 <div class="box"><h2>Akun pengurus</h2>
-<div class="grid"><input id="pLama" type="password" inputmode="numeric" placeholder="PIN saat ini"><input id="pBaru" type="password" inputmode="numeric" placeholder="PIN baru (4-8 angka)"></div>
-<div class="row"><button class="b" onclick="chPin()">Ganti PIN saya</button><button class="b s" onclick="sbOut()">Keluar akun online</button></div></div>
+<div id="listAkun" style="margin-bottom:10px"></div>
+<div class="grid"><input id="pLama" type="password" inputmode="numeric" placeholder="PIN lokal saat ini (opsional)"><input id="pBaru" type="password" inputmode="numeric" placeholder="PIN lokal baru (4-8 angka)"></div>
+<div class="row"><button class="b" onclick="chPin()">Ganti PIN lokal</button><button class="b s" onclick="sbOut()">Keluar akun online</button></div></div>
 <div class="box" style="border:1px solid #fca5a5"><h2 style="color:#dc2626">Hapus data</h2>
-<small>Setiap penghapusan meminta PIN Anda. Unduh data (JSON) dulu sebagai cadangan. Penghapusan tidak bisa dibatalkan.</small>
+<small>Unduh data (JSON) dulu sebagai cadangan. Penghapusan tidak bisa dibatalkan.</small>
 <div class="row"><input id="hbBulan" type="month" style="max-width:180px"><button class="b d" onclick="hapusBulan()">Hapus catatan bulan ini saja</button></div>
 <div class="row"><button class="b d" onclick="hapusWarga()">Hapus semua data warga</button>
 <button class="b d" onclick="hapusKeu()">Hapus semua catatan iuran & kas</button>
 <button class="b d" onclick="resetAll()">Reset total aplikasi</button></div></div>
 <div class="box"><h2>Cadangan data & berbagi antar perangkat</h2>
 <div class="row"><button class="b s" onclick="backup()">Unduh data (JSON)</button><button class="b s" onclick="$('rest').click()">Muat data dari file</button><input type="file" id="rest" accept=".json" hidden onchange="restore(this)"></div>
-<small>Untuk memakai data yang sama di HP Ketua RT dan Wakil RT: unduh data, kirim ke pengurus lain, lalu "Muat data dari file" di perangkat mereka.</small></div>
+<small>Data online sudah otomatis tersinkron lewat Supabase. Gunakan cadangan JSON sebagai arsip tambahan.</small></div>
 </section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -222,28 +223,49 @@ function fixWa(n){n=String(n).replace(/\D/g,'');if(n.startsWith('0'))n='62'+n.sl
 let ME=(()=>{try{const s=JSON.parse(localStorage.getItem('rt_session')||'null');if(s&&Date.now()-s.t<864e5)return s.k}catch(e){}return null})();
 const BASEH='28nf761fbe4';
 function setSess(k){localStorage.setItem('rt_session',JSON.stringify({k,t:Date.now()}))}
-function lockUI(){const lk=$('lock');
-if(ROLE){lk.style.display='none';$('who').textContent=RN[ROLE]+' ('+(sbEmail||'')+')';return}
-if(!U){$('lkT').textContent='Pengaturan awal: buat akun pengurus';
-$('lkB').innerHTML=`<small>Buat PIN untuk Ketua RT dan Wakil RT (4-8 angka).</small><input id="n1" placeholder="Nama Ketua RT" style="margin-top:8px"><input id="p1" type="password" inputmode="numeric" placeholder="PIN Ketua RT" style="margin-top:6px"><input id="n2" placeholder="Nama Wakil RT" style="margin-top:6px"><input id="p2" type="password" inputmode="numeric" placeholder="PIN Wakil RT" style="margin-top:6px"><div class="row"><button class="b" onclick="setup()">Simpan & masuk</button></div>`;lk.style.display='flex';return}
-if(ME&&U[ME]){lk.style.display='none';$('who').textContent=U[ME].nama+' ('+U[ME].peran+')';return}
-$('lkT').textContent='Masuk pengurus';
-$('lkB').innerHTML=`<select id="lu">${Object.keys(U).map(k=>`<option value="${k}">${esc(U[k].peran)} \u2014 ${esc(U[k].nama)}</option>`).join('')}</select><input id="lp" type="password" inputmode="numeric" placeholder="PIN" style="margin-top:8px" onkeydown="if(event.key==='Enter')login()"><div class="row"><button class="b" onclick="login()">Masuk</button><button class="b s" onclick="lupaPin()">Lupa PIN?</button></div>`;lk.style.display='flex'}
+function isSbOnline(){return Boolean(sbEmail)}
+function lockUI(){
+  const lk=$('lock');
+  if(isSbOnline()){
+    lk.style.display='none';
+    $('who').textContent=(ROLE?RN[ROLE]:'Admin')+' ('+sbEmail+')';
+    return;
+  }
+  if(ROLE){lk.style.display='none';$('who').textContent=RN[ROLE]+' ('+(sbEmail||'')+')';return}
+  if(!U){$('lkT').textContent='Pengaturan awal: buat akun pengurus';
+  $('lkB').innerHTML=`<small>Buat PIN untuk Ketua RT dan Wakil RT (4-8 angka).</small><input id="n1" placeholder="Nama Ketua RT" style="margin-top:8px"><input id="p1" type="password" inputmode="numeric" placeholder="PIN Ketua RT" style="margin-top:6px"><input id="n2" placeholder="Nama Wakil RT" style="margin-top:6px"><input id="p2" type="password" inputmode="numeric" placeholder="PIN Wakil RT" style="margin-top:6px"><div class="row"><button class="b" onclick="setup()">Simpan & masuk</button></div>`;lk.style.display='flex';return}
+  if(ME&&U[ME]){lk.style.display='none';$('who').textContent=U[ME].nama+' ('+U[ME].peran+')';return}
+  $('lkT').textContent='Masuk pengurus';
+  $('lkB').innerHTML=`<select id="lu">${Object.keys(U).map(k=>`<option value="${k}">${esc(U[k].peran)} \u2014 ${esc(U[k].nama)}</option>`).join('')}</select><input id="lp" type="password" inputmode="numeric" placeholder="PIN" style="margin-top:8px" onkeydown="if(event.key==='Enter')login()"><div class="row"><button class="b" onclick="login()">Masuk</button><button class="b s" onclick="lupaPin()">Lupa PIN?</button></div>`;lk.style.display='flex';
+}
 function setup(){const n1=$('n1').value.trim(),n2=$('n2').value.trim(),p1=$('p1').value,p2=$('p2').value;
 if(!n1||!n2||!/^\d{4,8}$/.test(p1)||!/^\d{4,8}$/.test(p2))return alert('Isi nama dan PIN 4-8 angka untuk keduanya');
 if(hash(p1)===BASEH||hash(p2)===BASEH)return alert('PIN tidak boleh sama dengan PIN dasar');
 U={ketua:{peran:'Ketua RT',nama:n1,pin:hash(p1)},wakil:{peran:'Wakil RT',nama:n2,pin:hash(p2)}};save();ME='ketua';setSess(ME);lockUI();render()}
-function lupaPin(){const k=$('lu').value;if(!confirm('Reset PIN '+U[k].peran+' ke PIN dasar? Setelah reset, masuk memakai PIN dasar yang hanya diketahui pengurus RT, lalu segera ganti PIN di Pengaturan.'))return;U[k].pin=BASEH;save();alert('PIN '+U[k].peran+' sudah direset ke PIN dasar. Silakan masuk dengan PIN dasar.')}
-function login(){const k=$('lu').value;if(U[k].pin!==hash($('lp').value))return alert('PIN salah');ME=k;setSess(k);lockUI();render();if(U[k].pin===BASEH)setTimeout(()=>alert('Anda masuk dengan PIN dasar. Segera ganti PIN di Pengaturan > Akun pengurus.'),300)}
-function logout(){if(ROLE){sbOut();return}cctvOK=false;setOK=false;localStorage.removeItem('rt_session');ME=null;lockUI()}
-function chPin(){if(!ME)return;if(U[ME].pin!==hash($('pLama').value))return alert('PIN saat ini salah');if(!/^\d{4,8}$/.test($('pBaru').value))return alert('PIN baru 4-8 angka');if(hash($('pBaru').value)===BASEH)return alert('PIN baru tidak boleh sama dengan PIN dasar');
+function lupaPin(){const k=$('lu').value;if(!confirm('Reset PIN '+U[k].peran+' ke PIN dasar?'))return;U[k].pin=BASEH;save();alert('PIN '+U[k].peran+' sudah direset ke PIN dasar.')}
+function login(){const k=$('lu').value;if(U[k].pin!==hash($('lp').value))return alert('PIN salah');ME=k;setSess(k);lockUI();render()}
+function logout(){if(isSbOnline()||ROLE){sbOut();return}cctvOK=false;setOK=false;localStorage.removeItem('rt_session');ME=null;lockUI()}
+function chPin(){if(!U||!ME||!U[ME])return alert('Akun online Supabase memakai kata sandi Supabase (tidak perlu PIN lokal).');if(U[ME].pin!==hash($('pLama').value))return alert('PIN saat ini salah');if(!/^\d{4,8}$/.test($('pBaru').value))return alert('PIN baru 4-8 angka');if(hash($('pBaru').value)===BASEH)return alert('PIN baru tidak boleh sama dengan PIN dasar');
 U[ME].pin=hash($('pBaru').value);save();$('pLama').value=$('pBaru').value='';alert('PIN diganti')}
-const oleh=()=>ROLE?RN[ROLE]+' ('+(sbEmail||'')+')':ME&&U&&U[ME]?U[ME].nama+' ('+U[ME].peran+')':'-';
+const oleh=()=>isSbOnline()?((ROLE?RN[ROLE]:'Admin')+' ('+sbEmail+')'):(ME&&U&&U[ME]?U[ME].nama+' ('+U[ME].peran+')':'-');
 
 const tabs=[['dash','Beranda'],['warga','Data Warga'],['iuran','Iuran'],['kas','Buku Kas'],['lap','Laporan'],['dok','Dokumen'],['surat','Surat Pengantar'],['cctv','Keamanan CCTV'],['set','Pengaturan']];
 $('nav').innerHTML=tabs.map(([k,n])=>`<button id="n_${k}" onclick="go('${k}')">${n}</button>`).join('');
-function go(k){if(ROLE){if(!RA[ROLE].includes(k))k=RA[ROLE][0];if(ROLE==='keamanan')cctvOK=true}if(!$('p_'+k))k='dash';if(ME)setSess(ME);localStorage.setItem('rt_tab',(k==='cctv'||k==='set')?'dash':k);if((k==='cctv'&&!cctvOK)||(k==='set'&&!setOK)){pinModal(k==='set'?'Pengaturan':'Keamanan CCTV').then(ok=>{if(ok){if(k==='cctv')cctvOK=true;else setOK=true;go(k)}});return}if(k!=='cctv')cctvOK=false;if(k!=='set')setOK=false;document.querySelectorAll('.pg').forEach(e=>e.classList.remove('on'));$('p_'+k).classList.add('on');
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));$('n_'+k).classList.add('on');render()}
+function go(k){
+  if(ROLE){if(!RA[ROLE].includes(k))k=RA[ROLE][0];if(ROLE==='keamanan')cctvOK=true}
+  if(!$('p_'+k))k='dash';
+  if(isSbOnline()){
+    cctvOK=true; setOK=true;
+  } else {
+    if(ME)setSess(ME);
+    if((k==='cctv'&&!cctvOK)||(k==='set'&&!setOK)){pinModal(k==='set'?'Pengaturan':'Keamanan CCTV').then(ok=>{if(ok){if(k==='cctv')cctvOK=true;else setOK=true;go(k)}});return}
+    if(k!=='cctv')cctvOK=false;if(k!=='set')setOK=false;
+  }
+  localStorage.setItem('rt_tab',(k==='cctv'||k==='set')?'dash':k);
+  document.querySelectorAll('.pg').forEach(e=>e.classList.remove('on'));$('p_'+k).classList.add('on');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));$('n_'+k).classList.add('on');
+  render();
+}
 
 let editId=null;
 function saveW(){const n=$('wNama').value.trim(),a=$('wAlamat').value.trim(),w=fixWa($('wWa').value);
@@ -285,10 +307,6 @@ $('mx').innerHTML=W.length?h:'<tr><td>Isi data warga terlebih dahulu</td></tr>';
 $('infoI').textContent=`${i.nama}: ${rp(i.nom)} per KK per bulan. Terkumpul bulan ini: ${rp(tot[CM-1]*i.nom)} dari ${rp(W.length*i.nom)}.`}
 function expT(){const iid=$('fI').value,y=+$('fY').value,i=I.find(x=>x.id===iid);
 dl(`iuran_${i.nama}_${y}.csv`,['nama,alamat,'+BLN.join(',')].concat(W.map(w=>[w.nama,w.alamat].concat(BLN.map((b,n)=>T[rk(y,n+1,w.id,iid)]?'Lunas':'')).map(q).join(','))).join('\n'),'text/csv')}
-function msg(w,i){return S.tpl.replaceAll('{nama}',w.nama).replaceAll('{iuran}',i.nama).replaceAll('{nominal}',rp(i.nom)).replaceAll('{bulan}',bulan).replaceAll('{rt}',S.rt||'RT').replaceAll('{bayar}',S.bayar||'-').replaceAll('{link}',S.link||'')}
-function remindMonth(){const i=I.find(x=>x.id===$('fI').value);if(!i)return;const l=W.filter(w=>!T[rk(CY,CM,w.id,i.id)]);
-if(!l.length)return alert('Semua sudah bayar bulan ini');if(!confirm(l.length+' tab WhatsApp akan dibuka satu per satu. Lanjut?'))return;
-l.forEach((w,n)=>setTimeout(()=>window.open('https://wa.me/'+w.wa+'?text='+encodeURIComponent(msg(w,i)),'_blank'),n*1200))}
 
 function addK(){const n=+$('kNom').value,k=$('kKet').value.trim();if(!n||!k)return alert('Isi keterangan dan nominal');
 K.push({id:uid(),tgl:$('kTgl').value||today(),ket:k,jenis:$('kJenis').value,nom:n,oleh:oleh()});$('kNom').value=$('kKet').value='';save();render()}
@@ -311,8 +329,8 @@ function backup(){dl('backup_rt_'+today()+'.json',JSON.stringify({S,W,I,T,K,U,C,
 function restore(el){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!confirm('Data di perangkat ini akan diganti dengan isi file. Lanjut?'))return;S=d.S;W=d.W;I=d.I;T=d.T;K=d.K;if(d.U)U=d.U;if(d.C)C=d.C;if(d.CL)CL=d.CL;if(d.DM)DM=d.DM;if(d.SR)SR=d.SR;if(d.SG)SG=d.SG;save();location.reload()}catch(e){alert('File tidak valid')}};r.readAsText(el.files[0])}
 function renDash(){const s=stat();$('dKK').textContent=W.length;$('dJiwa').textContent=W.reduce((a,w)=>a+w.jiwa,0);$('dKol').textContent=rp(s.kol);$('dTun').textContent=rp(s.tag-s.kol);$('dSaldo').textContent=rp(saldo());
 const by={};W.forEach(w=>by[w.status]=(by[w.status]||0)+1);$('rekap').innerHTML=Object.keys(by).map(k=>`${esc(k)}: <b>${by[k]}</b> KK`).join(' &nbsp;|&nbsp; ')||'Belum ada data warga'}
-function render(){if(!ME||(!U&&!ROLE))return;$('hd').textContent=S.rt?'\u00b7 '+S.rt:'';document.querySelectorAll('.bln').forEach(e=>e.textContent=bulan);
-renDash();$('listI').innerHTML=I.map(i=>`<div class="row">${esc(i.nama)} \u2014 ${rp(i.nom)}/bln <button class="b d" onclick="delI('${i.id}')">\u00d7</button></div>`).join('');renW();renT();renK();renLap();renDok();renCctv();renSurat()}
+function render(){if(!isSbOnline()&&(!ME||(!U&&!ROLE)))return;$('hd').textContent=S.rt?'\u00b7 '+S.rt:'';document.querySelectorAll('.bln').forEach(e=>e.textContent=bulan);
+renDash();$('listI').innerHTML=I.map(i=>`<div class="row">${esc(i.nama)} \u2014 ${rp(i.nom)}/bln <button class="b d" onclick="delI('${i.id}')">\u00d7</button></div>`).join('');renW();renT();renK();renLap();renDok();renCctv();renSurat();renAkun()}
 
 async function hapusBulan(){const v=$('hbBulan').value;if(!v)return alert('Pilih bulan dulu');
 if(!confirm('Hapus semua catatan pembayaran dan transaksi kas bulan '+v+'?')||!(await cekPin()))return;
@@ -323,13 +341,10 @@ async function resetAll(){if(!confirm('Reset total: semua data dan akun pengurus
 try{if(sb)await sb.from('rt_state').delete().neq('key','__')}catch(e){}try{indexedDB.deleteDatabase('rt_files')}catch(e){}Object.keys(localStorage).filter(k=>k.startsWith('rt_')).forEach(k=>localStorage.removeItem(k));sessionStorage.clear();location.reload()}
 
 let cctvOK=false;
-function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('rt_files',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
-async function idbPut(k,b){const d=await idb();return new Promise((res,rej)=>{const t=d.transaction('f','readwrite');t.objectStore('f').put(b,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}
-async function idbGet(k){const d=await idb();return new Promise((res,rej)=>{const q=d.transaction('f').objectStore('f').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
-async function idbDel(k){const d=await idb();return new Promise((res,rej)=>{const t=d.transaction('f','readwrite');t.objectStore('f').delete(k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}
 async function addDok(){const j=$('dJudul').value.trim(),f=$('dFile').files[0];if(!j||!f)return alert('Isi judul dan pilih file');
 if(f.size>10*1024*1024)return alert('Ukuran file maksimal 10 MB');const id=uid();
-{if(!sb)return alert('Mode offline: dokumen butuh koneksi online');const up=await sb.storage.from('dokumen').upload(id,f,{contentType:f.type||'application/octet-stream'});if(up.error)return alert('Gagal mengunggah: '+up.error.message)}
+if(!sb)return alert('Mode offline: dokumen butuh koneksi online');
+const up=await sb.storage.from('dokumen').upload(id,f,{contentType:f.type||'application/octet-stream'});if(up.error)return alert('Gagal mengunggah: '+up.error.message);
 DM.unshift({id,judul:j,kat:$('dKat').value,untuk:$('dUntuk').value||'Semua warga',tgl:today(),nama:f.name,tipe:f.type,ukuran:f.size,oleh:oleh()});save();$('dJudul').value=$('dUntuk').value='';$('dFile').value='';renDok()}
 async function bukaDok(id,unduh){const m=DM.find(x=>x.id===id);if(!sb)return alert('Butuh koneksi online');const r=await sb.storage.from('dokumen').createSignedUrl(id,300,unduh?{download:m.nama}:undefined);if(r.error)return alert('File tidak ditemukan: '+r.error.message);window.open(r.data.signedUrl,'_blank')}
 async function delDok(id){if(!confirm('Hapus dokumen ini?'))return;if(sb)await sb.storage.from('dokumen').remove([id]);DM=DM.filter(x=>x.id!==id);save();renDok()}
@@ -344,7 +359,7 @@ async function delCam(id){if(!confirm('Hapus kamera ini dari daftar?')||!(await 
 const nowStr=()=>new Date().toLocaleString('sv-SE');
 function catatCek(id){const c=C.find(x=>x.id===id);CL.unshift({id:uid(),tipe:'cek',cam:id,camNama:c.nama,status:$('cs_'+id).value,cat:$('cc_'+id).value,waktu:nowStr(),oleh:oleh()});save();renCctv()}
 function addInsiden(){const u=$('iUr').value.trim();if(!u)return alert('Isi uraian kejadian');CL.unshift({id:uid(),tipe:'kejadian',camNama:$('iLok').value||'-',status:'Kejadian',cat:u,waktu:nowStr(),oleh:oleh()});$('iUr').value=$('iLok').value='';save();renCctv()}
-function renCctv(){$('cctvLock').style.display=cctvOK?'none':'block';$('cctvWrap').style.display=cctvOK?'block':'none';if(!cctvOK)return;
+function renCctv(){const open=isSbOnline()||cctvOK;$('cctvLock').style.display=open?'none':'block';$('cctvWrap').style.display=open?'block':'none';if(!open)return;
 const td=nowStr().slice(0,10),al=[];
 $('tbC').innerHTML=C.map(c=>{const l=CL.find(x=>x.tipe==='cek'&&x.cam===c.id);
 if(!l)al.push(c.nama+': belum pernah dicek');else{if(l.status!=='Normal')al.push(c.nama+': terakhir '+l.status);if(l.waktu.slice(0,10)!==td)al.push(c.nama+': belum dicek hari ini')}
@@ -368,7 +383,7 @@ function spAuto(){const y=new Date().getFullYear(),n=SR.filter(x=>(x.tgl||'').st
 $('spNo').value=String(n).padStart(3,'0')+'/RT.'+S.rtn+'/'+ROM[new Date().getMonth()]+'/'+y;spDraw()}
 function spImg(el,key){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=500,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);SG[key]=c.toDataURL('image/png');save();el.value='';renSurat()};im.src=r.result};r.readAsDataURL(f)}
 function spDelImg(k){SG[k]=null;save();renSurat()}
-function spHtml(v){const rtl='RT '+S.rtn+' RW '+S.rw,l2=['Kelurahan '+S.kel,'Kecamatan '+S.kec,S.kota].filter(x=>x.trim().length>10||x===S.kota).map(esc).join(', ');
+function spHtml(v){const rtl='RT '+S.rtn+' RW '+S.rw;
 const peng=/Pengantar/.test(v.jenis),lahir=(v.tmp?esc(v.tmp)+', ':'')+fdt(v.lhr);
 const isi=peng?`Dengan ini menerangkan bahwa orang tersebut di atas adalah benar warga kami yang berdomisili di wilayah ${rtl}, ${esc(S.alm)}, Kelurahan ${esc(S.kel)}, dan berkelakuan baik. Surat ini dibuat sebagai pengantar untuk keperluan <b>${esc(v.jenis.replace('Surat Pengantar ',''))}</b>${v.perlu?' ('+esc(v.perlu)+')':''} ke instansi yang berwenang.`
 :`Dengan ini menerangkan bahwa orang tersebut di atas adalah benar warga kami yang berdomisili di wilayah ${rtl}, ${esc(S.alm)}, Kelurahan ${esc(S.kel)}. Surat keterangan ini dibuat untuk keperluan <b>${v.perlu?esc(v.perlu):esc(v.jenis.replace('Surat Keterangan ',''))}</b>.`;
@@ -392,7 +407,7 @@ function spLoad(id){const x=SR.find(a=>a.id===id);spSet(x.data);window.scrollTo(
 function spDel(id){if(!confirm('Hapus surat dari arsip?'))return;SR=SR.filter(x=>x.id!==id);save();renSurat()}
 function renSurat(){const sw=$('spWarga'),cur=sw.value;sw.innerHTML='<option value="">(isi manual)</option>'+W.map(w=>`<option value="${w.id}">${esc(w.nama)} - ${esc(w.alamat)}</option>`).join('');if(W.find(w=>w.id===cur))sw.value=cur;
 if(!$('spKetua').value&&U&&U.ketua)$('spKetua').value=U.ketua.nama;if(!$('spTgl').value)$('spTgl').value=today();
-const pv=(k,id,fk)=>$(id).innerHTML=SG[k]?`<img class="sigimg" src="${SG[k]}"><button class="b d" onclick="spDelImg('${k}')">Hapus</button> `:'<small>Belum ada gambar </small>';pv('ttd','spTtdPrev');pv('stempel','spStPrev');
+const pv=(k,id)=>$(id).innerHTML=SG[k]?`<img class="sigimg" src="${SG[k]}"><button class="b d" onclick="spDelImg('${k}')">Hapus</button> `:'<small>Belum ada gambar </small>';pv('ttd','spTtdPrev');pv('stempel','spStPrev');
 $('tbSR').innerHTML=SR.map(x=>`<tr><td>${esc(x.no)}</td><td>${esc(x.nama)}</td><td>${esc(x.jenis)}</td><td>${x.tgl}</td><td><small>${esc(x.oleh)}</small></td><td><div class="row" style="margin:0"><button class="b s" onclick="spLoad('${x.id}')">Buka</button><button class="b d" onclick="spDel('${x.id}')">Hapus</button></div></td></tr>`).join('')||'<tr><td colspan=6>Belum ada surat diarsipkan</td></tr>';spDraw()}
 document.querySelectorAll('#p_surat input,#p_surat select,#p_surat textarea').forEach(e=>{e.addEventListener('input',spDraw);e.addEventListener('change',spDraw)});
 $('sRtn').value=S.rtn;$('sRw').value=S.rw;$('sAlm').value=S.alm;$('sKel').value=S.kel;$('sKec').value=S.kec;$('sKota').value=S.kota;$('sPos').value=S.pos;
@@ -407,14 +422,16 @@ x.font='bold 55px Arial';x.fillText('RT '+S.rtn,cx,cy-42);x.fillText('RW '+S.rw,
 SG.stempel=c.toDataURL('image/png');save();renSurat()}
 
 let setOK=false,_pin='',_pinRes=null,pmFail=0,pmLock=0;
-function pinModal(t){return new Promise(res=>{if(_pinRes)_pinRes(false);_pinRes=res;_pin='';$('pmT').textContent=t||'Masukkan PIN';$('pmErr').textContent='';pmDots();$('pm').style.display='flex'})}
-function cekPin(t){return pinModal(t||'Konfirmasi tindakan')}
+function pinModal(t){if(isSbOnline())return Promise.resolve(true);return new Promise(res=>{if(_pinRes)_pinRes(false);_pinRes=res;_pin='';$('pmT').textContent=t||'Masukkan PIN';$('pmErr').textContent='';pmDots();$('pm').style.display='flex'})}
+function cekPin(t){if(isSbOnline())return Promise.resolve(true);return pinModal(t||'Konfirmasi tindakan')}
 function pmDots(){$('pmDots').innerHTML=Array.from({length:Math.max(4,_pin.length)}).map((_,i)=>`<i class="${i<_pin.length?'f':''}"></i>`).join('')}
 function pmKey(d){if(_pin.length<8){_pin+=d;pmDots()}}
 function pmDel(){_pin=_pin.slice(0,-1);pmDots()}
 function pmClose(ok){$('pm').style.display='none';const r=_pinRes;_pinRes=null;_pin='';if(r)r(ok)}
 function pmOk(){if(Date.now()<pmLock){$('pmErr').textContent='Terlalu banyak percobaan. Coba lagi '+Math.ceil((pmLock-Date.now())/1000)+' dtk';return}
-if(!_pin)return;if(ME&&U&&U[ME]&&U[ME].pin===hash(_pin)){pmFail=0;pmClose(true);return}
+if(!_pin)return;
+if(isSbOnline()&&!ROLE){pmFail=0;pmClose(true);return}
+if(ME&&U&&U[ME]&&U[ME].pin===hash(_pin)){pmFail=0;pmClose(true);return}
 pmFail++;_pin='';pmDots();const c=document.querySelector('.pmc');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');
 if(pmFail>=5){pmLock=Date.now()+30000;pmFail=0;$('pmErr').textContent='Terkunci 30 detik'}else $('pmErr').textContent='PIN salah ('+pmFail+'/5)'}
 document.addEventListener('keydown',e=>{if($('pm').style.display!=='flex')return;if(/^\d$/.test(e.key))pmKey(e.key);else if(e.key==='Backspace')pmDel();else if(e.key==='Enter')pmOk();else if(e.key==='Escape')pmClose(false)});
@@ -446,9 +463,13 @@ function setRole(){const e=(typeof sbEmail==='string'?sbEmail:'').toLowerCase();
 document.body.classList.remove('r-pengurus','r-keamanan');if(ROLE)document.body.classList.add('r-'+ROLE);
 document.querySelectorAll('nav button').forEach(b=>{b.style.display=(!ROLE||RA[ROLE].includes(b.id.slice(2)))?'':'none'})}
 const _pr=window.print.bind(window);window.print=()=>{if(!ROLE)_pr()};
-function addRole(){const e=$('rEm').value.trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(e))return alert('Isi email dengan benar');if(ME==='ketua'||ME==='wakil'||!ROLE){S.roles=S.roles||{};S.roles[e]=$('rPr').value;$('rEm').value='';save();renRoles()}}
-function delRole(e){if(!confirm('Cabut akses khusus untuk '+e+'? Akun itu akan memiliki akses penuh.'))return;delete S.roles[e];save();renRoles()}
-function renRoles(){const l=$('listR');if(!l)return;l.innerHTML=Object.entries(S.roles||{}).map(([e,r])=>`<div class="row">${esc(e)} \u2014 ${RN[r]||esc(r)} <button class="b d" onclick="delRole('${esc(e)}')">\u00d7</button></div>`).join('')}
+function addRole(){const e=$('rEm').value.trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(e))return alert('Isi email dengan benar');if(ME==='ketua'||ME==='wakil'||!ROLE){S.roles=S.roles||{};S.roles[e]=$('rPr').value;$('rEm').value='';save();renRoles();renAkun()}}
+function delRole(e){if(!confirm('Cabut akses khusus untuk '+e+'? Akun itu akan memiliki akses penuh.'))return;delete S.roles[e];save();renRoles();renAkun()}
+function renRoles(){const l=$('listR');if(!l)return;l.innerHTML=Object.entries(S.roles||{}).map(([e,r])=>`<div class="row">${esc(e)} \u2014 <b>${RN[r]||esc(r)}</b> <button class="b d" onclick="delRole('${esc(e)}')">\u00d7</button></div>`).join('')||'<small>Belum ada akun terbatas terdaftar.</small>'}
+function renAkun(){const el=$('listAkun');if(!el)return;const roles=S.roles||{};
+const rows=Object.entries(roles).map(([em,pr])=>`<div class="row">${esc(em)} \u2014 <b>${esc(RN[pr]||pr)}</b> <button class="b d" onclick="delRole('${esc(em)}')">\u00d7</button></div>`);
+el.innerHTML=`<small>Sesi aktif: <b>${esc(sbEmail||'Offline')}</b> (${esc(ROLE?RN[ROLE]:'Akses penuh / Admin')})</small>`
++`<div style="margin-top:6px">${rows.join('')||'<small>Semua akun login Supabase selain daftar terbatas di atas memiliki akses penuh.</small>'}</div>`}
 
 let _bk='';
 function applyBrand(){const n=S.appNm||'RT Digital',k=n+'|'+(S.ic192||'').length;if(k===_bk)return;_bk=k;
@@ -462,6 +483,6 @@ if(n)S.appNm=n;if(f){try{S.ic192=await imgSize(f,192);S.ic512=await imgSize(f,51
 _bk='';save();applyBrand();alert('Tampilan tersimpan')}
 function resetBrand(){if(!confirm('Kembalikan nama dan gambar ke bawaan?'))return;delete S.appNm;delete S.ic192;delete S.ic512;save();location.reload()}
 $('aNm').value=S.appNm||'';
-const _rd=render;render=function(){setRole();_rd.apply(this,arguments);applyBrand();renRoles()};applyBrand();
+const _rd=render;render=function(){setRole();_rd.apply(this,arguments);applyBrand();renRoles();renAkun()};applyBrand();
 sbBoot();
 </script><script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))</script></body></html>
