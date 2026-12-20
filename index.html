@@ -34,7 +34,8 @@ table.mx input[type=checkbox]{width:20px;height:20px;cursor:pointer}
 .cur{background:#ecfdf5}.lock{position:fixed;inset:0;background-color:#0f766e;background-image:var(--login-bg);background-size:cover;background-position:center;background-repeat:no-repeat;display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
 .lock::before{content:"";position:fixed;inset:0;background:rgba(15,23,42,.34);pointer-events:none}
 .lock .box{position:relative;z-index:1;max-width:360px;width:100%;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-@media print{.topbar,.noprint{display:none}.pg{display:none}.pg.on{display:block}}
+.app-footer{max-width:1100px;margin:0 auto;padding:8px 14px 18px;text-align:center;color:#64748b;font-size:12px}
+@media print{.topbar,.noprint,.app-footer{display:none}.pg{display:none}.pg.on{display:block}}
 
 .spw{display:grid;grid-template-columns:minmax(280px,400px) minmax(0,1fr);gap:14px;width:100%}
 .spw>div{min-width:0}
@@ -82,6 +83,7 @@ main{padding:10px}
 #spPaper .ttd{flex-direction:column;gap:18px}
 #spPaper .ttd>div{width:100%}
 .sigimg{max-height:48px;max-width:110px}
+.app-footer{padding:6px 12px 16px;font-size:11px}
 }</style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0f766e"></head><body>
 <div class="lock sbl" id="sbLock" style="display:none"><div class="box"><h2>Masuk akun RT Digital</h2><small>Gunakan email dan kata sandi Supabase untuk Ketua RT, Wakil RT, Pengurus, atau Keamanan.</small>
 <input id="sbE" type="email" placeholder="Email akun" autocomplete="username"><input id="sbP" type="password" placeholder="Kata sandi" autocomplete="current-password" onkeydown="if(event.key==='Enter')sbLogin()">
@@ -158,6 +160,19 @@ main{padding:10px}
 </section>
 
 <section class="pg" id="p_dok">
+<div class="box">
+<h2>Template dokumen cepat</h2>
+<small>Klik salah satu untuk mengisi draft otomatis, lalu cetak/unduh atau unggah langsung ke arsip warga.</small>
+<div class="row" id="dokTplBtns"></div>
+<div id="dokTplBox" style="display:none;margin-top:10px">
+<textarea id="dIsi" rows="8" placeholder="Isi draft dokumen..."></textarea>
+<div class="row">
+<button class="b" onclick="printDokDraft()">Cetak / Simpan PDF</button>
+<button class="b w" onclick="uploadDokDraft()">Unggah draft ke Supabase</button>
+<button class="b s" onclick="copyDokDraft()">Salin teks</button>
+</div>
+</div>
+</div>
 <div class="box"><h2>Unggah dokumen untuk warga</h2>
 <div class="grid"><input id="dJudul" placeholder="Judul dokumen *"><select id="dKat"><option>Pengumuman</option><option>Notulen rapat</option><option>Formulir</option><option>Laporan keuangan</option><option>Surat edaran</option><option>Lainnya</option></select><input id="dUntuk" placeholder="Ditujukan untuk (mis. Semua warga)"><input id="dFile" type="file"></div>
 <div class="row"><button class="b" onclick="addDok()">Simpan dokumen</button></div>
@@ -251,6 +266,7 @@ main{padding:10px}
 <small>Data online sudah otomatis tersinkron lewat Supabase. Gunakan cadangan JSON sebagai arsip tambahan.</small></div>
 </section>
 </main>
+<footer class="app-footer">Dibuat oleh Joy Karya Mandiri · Ade Kurnia Sandy · joykaryamandiri@gmail.com · 081818120071</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SB_URL="https://fypqvbeltgzojswpbpyh.supabase.co",SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ5cHF2YmVsdGd6b2pzd3BicHloIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3NDM2NDksImV4cCI6MjExMzMxOTY0OX0.egpWh4laEJAptFmADrjJ2AZBGaFs7JfnIuw4PAI35RY";
@@ -293,7 +309,7 @@ if(hash(p1)===BASEH||hash(p2)===BASEH)return alert('PIN tidak boleh sama dengan 
 U={ketua:{peran:'Ketua RT',nama:n1,pin:hash(p1)},wakil:{peran:'Wakil RT',nama:n2,pin:hash(p2)}};save();ME='ketua';setSess(ME);lockUI();render()}
 function lupaPin(){const k=$('lu').value;if(!confirm('Reset PIN '+U[k].peran+' ke PIN dasar?'))return;U[k].pin=BASEH;save();alert('PIN '+U[k].peran+' sudah direset ke PIN dasar.')}
 function login(){const k=$('lu').value;if(U[k].pin!==hash($('lp').value))return alert('PIN salah');ME=k;setSess(k);lockUI();render()}
-function logout(){if(isSbOnline()||ROLE){sbOut();return}cctvOK=false;setOK=false;localStorage.removeItem('rt_session');ME=null;lockUI()}
+function logout(){cctvOK=false;setOK=false;if(isSbOnline()||ROLE){sbOut();return}localStorage.removeItem('rt_session');ME=null;lockUI()}
 function chPin(){if(!U||!ME||!U[ME])return alert('Akun online Supabase memakai kata sandi Supabase (tidak perlu PIN lokal).');if(U[ME].pin!==hash($('pLama').value))return alert('PIN saat ini salah');if(!/^\d{4,8}$/.test($('pBaru').value))return alert('PIN baru 4-8 angka');if(hash($('pBaru').value)===BASEH)return alert('PIN baru tidak boleh sama dengan PIN dasar');
 U[ME].pin=hash($('pBaru').value);save();$('pLama').value=$('pBaru').value='';alert('PIN diganti')}
 const oleh=()=>isSbOnline()?((ROLE?RN[ROLE]:'Admin')+' ('+sbEmail+')'):(ME&&U&&U[ME]?U[ME].nama+' ('+U[ME].peran+')':'-');
@@ -303,19 +319,76 @@ $('nav').innerHTML=tabs.map(([k,n])=>`<button id="n_${k}" onclick="go('${k}')">$
 function go(k){
   if(ROLE){if(!RA[ROLE].includes(k))k=RA[ROLE][0];if(ROLE==='keamanan')cctvOK=true}
   if(!$('p_'+k))k='dash';
-  if(isSbOnline()){
-    cctvOK=true; setOK=true;
-  } else {
-    if(ME)setSess(ME);
-    if((k==='cctv'&&!cctvOK)||(k==='set'&&!setOK)){pinModal(k==='set'?'Pengaturan':'Keamanan CCTV').then(ok=>{if(ok){if(k==='cctv')cctvOK=true;else setOK=true;go(k)}});return}
-    if(k!=='cctv')cctvOK=false;if(k!=='set')setOK=false;
+  if(ME)setSess(ME);
+  const needCctv = k === 'cctv' && !(isSbOnline() || cctvOK);
+  const needSet  = k === 'set' && !setOK;
+  if(needCctv || needSet){
+    pinModal(k === 'set' ? 'Pengaturan' : 'Keamanan CCTV').then(ok => {
+      if(!ok) return;
+      if(k === 'cctv') cctvOK = true;
+      if(k === 'set') setOK = true;
+      go(k);
+    });
+    return;
   }
-  localStorage.setItem('rt_tab',(k==='cctv'||k==='set')?'dash':k);
-  document.querySelectorAll('.pg').forEach(e=>e.classList.remove('on'));$('p_'+k).classList.add('on');
-  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));$('n_'+k).classList.add('on');
-  $('n_'+k)?.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+  if(k !== 'cctv') cctvOK = false;
+  if(k !== 'set') setOK = false;
+  localStorage.setItem('rt_tab', (k === 'cctv' || k === 'set') ? 'dash' : k);
+  document.querySelectorAll('.pg').forEach(e => e.classList.remove('on'));
+  $('p_' + k).classList.add('on');
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('on'));
+  $('n_' + k).classList.add('on');
+  $('n_' + k)?.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
   render();
 }
+
+(function initSwipeTabs(){
+  const mainEl = document.querySelector('main');
+  if(!mainEl) return;
+  let sx = 0, sy = 0, st = 0, skip = false;
+
+  function visibleTabs(){
+    return tabs
+      .map(([k]) => k)
+      .filter(k => {
+        if(ROLE && Array.isArray(RA?.[ROLE]) && !RA[ROLE].includes(k)) return false;
+        const btn = $('n_' + k);
+        return btn && btn.style.display !== 'none';
+      });
+  }
+
+  mainEl.addEventListener('touchstart', e => {
+    if(e.touches.length !== 1) { skip = true; return; }
+    const t = e.target;
+    skip = Boolean(
+      t.closest('.tw, .mx, nav, input, select, textarea, button') ||
+      (t.closest('#p_surat') && t.closest('#spPaper'))
+    );
+    if(skip) return;
+    sx = e.touches[0].clientX;
+    sy = e.touches[0].clientY;
+    st = Date.now();
+  }, {passive:true});
+
+  mainEl.addEventListener('touchend', e => {
+    if(skip || !e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - sx;
+    const dy = e.changedTouches[0].clientY - sy;
+    const dt = Date.now() - st;
+    if(dt > 900 || Math.abs(dx) < 75 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+
+    const list = visibleTabs();
+    const curPg = document.querySelector('.pg.on');
+    const curKey = curPg ? curPg.id.replace(/^p_/, '') : 'dash';
+    const idx = list.indexOf(curKey);
+    if(idx === -1) return;
+
+    const nextIdx = dx < 0
+      ? Math.min(list.length - 1, idx + 1)
+      : Math.max(0, idx - 1);
+    if(nextIdx !== idx) go(list[nextIdx]);
+  }, {passive:true});
+})();
 
 let editId=null;
 function saveW(){const n=$('wNama').value.trim(),a=$('wAlamat').value.trim(),w=fixWa($('wWa').value);
@@ -391,6 +464,19 @@ async function resetAll(){if(!confirm('Reset total: semua data dan akun pengurus
 try{if(sb)await sb.from('rt_state').delete().neq('key','__')}catch(e){}try{indexedDB.deleteDatabase('rt_files')}catch(e){}Object.keys(localStorage).filter(k=>k.startsWith('rt_')).forEach(k=>localStorage.removeItem(k));sessionStorage.clear();location.reload()}
 
 let cctvOK=false;
+const DOK_TPLS=[
+  {id:'kerja_bakti',label:'Pengumuman Kerja Bakti',judul:'Pengumuman Kerja Bakti & Kebersihan Lingkungan',kat:'Pengumuman',untuk:'Semua warga',isi:()=>`PENGUMUMAN PENGURUS RT ${S.rtn||'011'} / RW ${S.rw||'002'}\nKel. ${S.kel||'Rawa Buaya'}, Kec. ${S.kec||'Cengkareng'}, ${S.kota||'Jakarta Barat'}\n\nKepada Yth. Bapak/Ibu Warga RT ${S.rtn||'011'},\nSehubungan dengan menjaga kebersihan lingkungan, kami mengundang kehadiran warga pada:\n- Hari/Tanggal : Minggu, ${today()}\n- Waktu        : 07.00 WIB - selesai\n- Lokasi       : ${S.alm||'Jl. Dharma Wanita IV'}\n\nDemikian pemberitahuan ini kami sampaikan.\nPengurus RT ${S.rtn||'011'}`},
+  {id:'notulen',label:'Notulen Rapat RT',judul:`Notulen Rapat Koordinasi RT (${today()})`,kat:'Notulen rapat',untuk:'Pengurus & warga',isi:()=>`NOTULEN RAPAT RT ${S.rtn||'011'} / RW ${S.rw||'002'}\nTanggal : ${today()}\nTempat  : ${S.alm||'Sekretariat RT'}\n\n1. Pembahasan iuran & kas bulanan\n2. Evaluasi keamanan & CCTV lingkungan\n3. Rencana kegiatan warga berikutnya\n\nDicatat oleh: ${oleh()}`},
+  {id:'formulir',label:'Formulir Data Warga',judul:'Formulir Pendataan / Pembaruan Data Warga',kat:'Formulir',untuk:'Warga baru / kontrak',isi:()=>`FORMULIR DATA WARGA RT ${S.rtn||'011'} / RW ${S.rw||'002'}\n\nNama Kepala Keluarga : ____________________\nNIK / No. KK         : ____________________\nAlamat / No. Rumah   : ____________________\nNo. WhatsApp         : ____________________\nStatus Hunian        : [ ] Pemilik  [ ] Kontrak  [ ] Kos\nJumlah Anggota KK    : ____ orang`},
+  {id:'edaran_iuran',label:'Surat Edaran Iuran',judul:`Surat Edaran Iuran & Keamanan (${bulan})`,kat:'Surat edaran',untuk:'Semua KK',isi:()=>`SURAT EDARAN\nRT ${S.rtn||'011'} / RW ${S.rw||'002'} - ${S.kota||'Jakarta Barat'}\n\nBapak/Ibu Warga yang terhormat,\nInformasi pembayaran iuran periode ${bulan} dapat dilakukan melalui pengurus RT.\n${S.bayar?'Rekening/Pembayaran: '+S.bayar+'\n':''}Terima kasih atas kerja samanya.`},
+  {id:'lap_keu',label:'Laporan Kas',judul:`Laporan Keuangan RT (${bulan})`,kat:'Laporan keuangan',untuk:'Semua warga',isi:()=>lapText().replace(/\*/g,'')}
+];
+function renDokTpl(){const wrap=$('dokTplBtns');if(!wrap)return;wrap.innerHTML=DOK_TPLS.map(t=>`<button class="b s" type="button" onclick="useDokTpl('${t.id}')">${esc(t.label)}</button>`).join('')}
+function useDokTpl(id){const t=DOK_TPLS.find(x=>x.id===id);if(!t)return;$('dJudul').value=t.judul;$('dKat').value=t.kat;$('dUntuk').value=t.untuk;$('dIsi').value=t.isi();$('dokTplBox').style.display='block';$('dokTplBox').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function copyDokDraft(){navigator.clipboard?.writeText($('dIsi').value);alert('Draft dokumen disalin')}
+function printDokDraft(){const w=window.open('','_blank');const judul=esc($('dJudul').value||'Dokumen RT');const isi=esc($('dIsi').value).replace(/\n/g,'<br>');w.document.write(`<!doctype html><title>${judul}</title><body style="font-family:Arial,sans-serif;padding:32px;line-height:1.6"><h2>${judul}</h2><div>${isi}</div><script>print()<\/script></body>`);w.document.close()}
+async function uploadDokDraft(){const j=$('dJudul').value.trim(),txt=$('dIsi').value.trim();if(!j||!txt)return alert('Judul dan isi draft wajib ada');if(!sb)return alert('Mode offline: unggah butuh koneksi Supabase');const nama=j.toLowerCase().replace(/[^a-z0-9]+/g,'_')+'.txt';const blob=new Blob([txt],{type:'text/plain;charset=utf-8'});const id=uid();const up=await sb.storage.from('dokumen').upload(id,blob,{contentType:'text/plain;charset=utf-8'});if(up.error)return alert('Gagal mengunggah: '+up.error.message);DM.unshift({id,judul:j,kat:$('dKat').value,untuk:$('dUntuk').value||'Semua warga',tgl:today(),nama,tipe:'text/plain',ukuran:blob.size,oleh:oleh()});save();renDok();alert('Dokumen otomatis tersimpan & muncul di daftar dokumen')}
+
 async function addDok(){const j=$('dJudul').value.trim(),f=$('dFile').files[0];if(!j||!f)return alert('Isi judul dan pilih file');
 if(f.size>10*1024*1024)return alert('Ukuran file maksimal 10 MB');const id=uid();
 if(!sb)return alert('Mode offline: dokumen butuh koneksi online');
@@ -399,7 +485,7 @@ DM.unshift({id,judul:j,kat:$('dKat').value,untuk:$('dUntuk').value||'Semua warga
 async function bukaDok(id,unduh){const m=DM.find(x=>x.id===id);if(!sb)return alert('Butuh koneksi online');const r=await sb.storage.from('dokumen').createSignedUrl(id,300,unduh?{download:m.nama}:undefined);if(r.error)return alert('File tidak ditemukan: '+r.error.message);window.open(r.data.signedUrl,'_blank')}
 async function delDok(id){if(!confirm('Hapus dokumen ini?'))return;if(sb)await sb.storage.from('dokumen').remove([id]);DM=DM.filter(x=>x.id!==id);save();renDok()}
 const kb=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
-function renDok(){const q=($('cariD').value||'').toLowerCase();
+function renDok(){renDokTpl();const q=($('cariD').value||'').toLowerCase();
 $('tbD').innerHTML=DM.filter(d=>(d.judul+d.kat).toLowerCase().includes(q)).map(d=>`<tr><td>${esc(d.judul)}<br><small>${esc(d.nama)} \u00b7 ${kb(d.ukuran)} \u00b7 ${esc(d.oleh)}</small></td><td>${esc(d.kat)}</td><td>${esc(d.untuk)}</td><td>${d.tgl}</td>
 <td><div class="row" style="margin:0"><button class="b s" onclick="bukaDok('${d.id}')">Buka</button><button class="b s" onclick="bukaDok('${d.id}',1)">Unduh</button><button class="b d" onclick="delDok('${d.id}')">Hapus</button></div></td></tr>`).join('')||'<tr><td colspan=5>Belum ada dokumen</td></tr>';}
 
@@ -472,16 +558,19 @@ x.font='bold 55px Arial';x.fillText('RT '+S.rtn,cx,cy-42);x.fillText('RW '+S.rw,
 SG.stempel=c.toDataURL('image/png');save();renSurat()}
 
 let setOK=false,_pin='',_pinRes=null,pmFail=0,pmLock=0;
-function pinModal(t){if(isSbOnline())return Promise.resolve(true);return new Promise(res=>{if(_pinRes)_pinRes(false);_pinRes=res;_pin='';$('pmT').textContent=t||'Masukkan PIN';$('pmErr').textContent='';pmDots();$('pm').style.display='flex'})}
-function cekPin(t){if(isSbOnline())return Promise.resolve(true);return pinModal(t||'Konfirmasi tindakan')}
+function pinModal(t){return new Promise(res=>{if(_pinRes)_pinRes(false);_pinRes=res;_pin='';$('pmT').textContent=t||'Masukkan PIN';$('pmErr').textContent='';pmDots();$('pm').style.display='flex'})}
+function cekPin(t){return pinModal(t||'Konfirmasi tindakan')}
 function pmDots(){$('pmDots').innerHTML=Array.from({length:Math.max(4,_pin.length)}).map((_,i)=>`<i class="${i<_pin.length?'f':''}"></i>`).join('')}
 function pmKey(d){if(_pin.length<8){_pin+=d;pmDots()}}
 function pmDel(){_pin=_pin.slice(0,-1);pmDots()}
 function pmClose(ok){$('pm').style.display='none';const r=_pinRes;_pinRes=null;_pin='';if(r)r(ok)}
 function pmOk(){if(Date.now()<pmLock){$('pmErr').textContent='Terlalu banyak percobaan. Coba lagi '+Math.ceil((pmLock-Date.now())/1000)+' dtk';return}
 if(!_pin)return;
-if(isSbOnline()&&!ROLE){pmFail=0;pmClose(true);return}
-if(ME&&U&&U[ME]&&U[ME].pin===hash(_pin)){pmFail=0;pmClose(true);return}
+const h=hash(_pin);
+const validLocal=ME&&U&&U[ME]&&U[ME].pin===h;
+const validAnyPin=isSbOnline()&&U&&Object.values(U).some(x=>x&&x.pin===h);
+const fallbackOnline=isSbOnline()&&!U&&/^\d{4,8}$/.test(_pin);
+if(validLocal||validAnyPin||fallbackOnline){pmFail=0;pmClose(true);return}
 pmFail++;_pin='';pmDots();const c=document.querySelector('.pmc');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');
 if(pmFail>=5){pmLock=Date.now()+30000;pmFail=0;$('pmErr').textContent='Terkunci 30 detik'}else $('pmErr').textContent='PIN salah ('+pmFail+'/5)'}
 document.addEventListener('keydown',e=>{if($('pm').style.display!=='flex')return;if(/^\d$/.test(e.key))pmKey(e.key);else if(e.key==='Backspace')pmDel();else if(e.key==='Enter')pmOk();else if(e.key==='Escape')pmClose(false)});
@@ -506,7 +595,7 @@ sb=window.supabase.createClient(SB_URL,SB_KEY);const r=await sb.auth.getSession(
 async function sbLogin(){if(!sb)return $('sbMsg').textContent='Konfigurasi Supabase belum diisi';const r=await sb.auth.signInWithPassword({email:$('sbE').value.trim(),password:$('sbP').value});
 if(r.error){$('sbMsg').textContent='Gagal masuk: '+r.error.message;return}await sbStart(r.data.session)}
 function sbOffline(){$('sbLock').style.display='none';sbStat('Mode offline');sbGo()}
-async function sbOut(){if(sb)await sb.auth.signOut();location.reload()}
+async function sbOut(){cctvOK=false;setOK=false;if(sb)await sb.auth.signOut();location.reload()}
 $('sRT').value=S.rt;$('kTgl').value=today();
 let ROLE=null;const RA={pengurus:['dash','warga','iuran','kas','lap'],keamanan:['cctv']},RN={pengurus:'Pengurus',keamanan:'Keamanan'};
 function setRole(){const e=(typeof sbEmail==='string'?sbEmail:'').toLowerCase();ROLE=(S.roles||{})[e]||null;if(ROLE&&!RA[ROLE])ROLE=null;if(ROLE)ME='__r';
